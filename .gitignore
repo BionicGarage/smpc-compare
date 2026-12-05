@@ -1,0 +1,22 @@
+# Geheime Schlüssel – niemals ins Git!
+.env
+.env.*
+!.env.example
+
+# Virtuelle Python-Umgebung
+.venv/
+
+# macOS-Systemdateien
+.DS_Store
+
+# Source PDFs: not ours to redistribute (see data/sources.json)
+data/raw/
+
+# Generated files
+data/interim/*
+results/*
+!.gitkeep
+
+# Python caches
+__pycache__/
+.pytest_cache/

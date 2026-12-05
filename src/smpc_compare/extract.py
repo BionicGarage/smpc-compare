@@ -1,0 +1,28 @@
+"""Stage 1: extract plain text from a PDF file."""
+
+from pathlib import Path
+
+from pypdf import PdfReader
+
+
+def extract_text(pdf_path: Path) -> str:
+    """Return the text of all pages of the PDF at pdf_path as one string.
+
+    Pages are separated by a newline.
+    """
+    reader = PdfReader(pdf_path)
+    pages_text = []
+    for page in reader.pages:
+        page_text = page.extract_text()
+        pages_text.append(page_text)
+    return "\n".join(pages_text)
+
+
+def keep_annex_i(text: str) -> str:
+    """Return only Annex I (the SmPC) of an EMA product information text.
+
+    Everything from the heading "ANNEX II" onwards is cut off.
+    If "ANNEX II" is not found, the text is returned unchanged.
+    """
+    # TODO (Nikolaus)
+    pass

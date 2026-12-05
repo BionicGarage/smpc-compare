@@ -24,5 +24,7 @@ def keep_annex_i(text: str) -> str:
     Everything from the heading "ANNEX II" onwards is cut off.
     If "ANNEX II" is not found, the text is returned unchanged.
     """
-    # TODO (Nikolaus)
-    pass
+    position = text.find("ANNEX II")
+    if position == -1:
+        return text
+    return text[:position]

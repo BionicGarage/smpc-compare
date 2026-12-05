@@ -7,6 +7,7 @@ import pytest
 from smpc_compare.extract import (
     extract_text,
     keep_annex_i,
+    remove_fi_footer,
     remove_page_numbers,
     save_text,
 )
@@ -67,3 +68,13 @@ def test_remove_page_numbers_drops_number_lines():
 def test_remove_page_numbers_keeps_numbers_inside_text():
     text = "Take 600 mg twice daily.\n4.2 Posology"
     assert remove_page_numbers(text) == text
+
+
+def test_remove_fi_footer_drops_footer_with_any_date():
+    text = "Kontraindikationen\nStand der Information: 05.2026\nÜberempfindlichkeit\nStand der Information: 11.2024"
+    assert remove_fi_footer(text) == "Kontraindikationen\nÜberempfindlichkeit"
+
+
+def test_remove_fi_footer_keeps_section_heading():
+    text = "Stand der Information\nMai 2026."
+    assert remove_fi_footer(text) == text

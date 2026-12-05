@@ -44,3 +44,15 @@ def remove_page_numbers(text: str) -> str:
         if not line.strip().isdigit():
             kept_lines.append(line)
     return "\n".join(kept_lines)
+
+
+def remove_fi_footer(text: str) -> str:
+    """Remove the page footer "Stand der Information: MM.YYYY" of a Swiss FI.
+
+    The real section heading "Stand der Information" (without colon) is kept.
+    """
+    kept_lines = []
+    for line in text.splitlines():
+        if not line.strip().startswith("Stand der Information:"):
+            kept_lines.append(line)
+    return "\n".join(kept_lines)

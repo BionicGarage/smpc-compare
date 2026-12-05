@@ -4,7 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from smpc_compare.extract import extract_text, keep_annex_i, save_text
+from smpc_compare.extract import (
+    extract_text,
+    keep_annex_i,
+    remove_page_numbers,
+    save_text,
+)
 
 RAW = Path("data/raw")
 SMPC_PDF = RAW / "alecensa-epar-product-information_en.pdf"
@@ -51,3 +56,14 @@ def test_save_text_writes_file(tmp_path):
     save_text("Überdosierung\n4.9 Overdose", out_file)
     assert out_file.exists()
     assert out_file.read_text(encoding="utf-8") == "Überdosierung\n4.9 Overdose"
+
+
+def test_remove_page_numbers_drops_number_lines():
+    text = "4.8 Undesirable effects\n12\nNausea was common.\n 13 \n4.9 Overdose"
+    expected = "4.8 Undesirable effects\nNausea was common.\n4.9 Overdose"
+    assert remove_page_numbers(text) == expected
+
+
+def test_remove_page_numbers_keeps_numbers_inside_text():
+    text = "Take 600 mg twice daily.\n4.2 Posology"
+    assert remove_page_numbers(text) == text

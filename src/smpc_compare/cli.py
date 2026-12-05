@@ -5,7 +5,7 @@ Usage:  python -m smpc_compare.cli
 
 from pathlib import Path
 
-from smpc_compare.extract import extract_text, keep_annex_i, save_text
+from smpc_compare.extract import extract_text, keep_annex_i, save_text, remove_page_numbers
 
 RAW = Path("data/raw")
 INTERIM = Path("data/interim")
@@ -23,6 +23,7 @@ def main() -> None:
 
     smpc_text = extract_text(smpc_pdf)
     smpc_text = keep_annex_i(smpc_text)
+    smpc_text = remove_page_numbers(smpc_text)
     smpc_out = INTERIM / "alecensa_smpc_en.txt"
     save_text(smpc_text, smpc_out)
     print(f"Saved {smpc_out}")

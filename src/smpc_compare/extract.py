@@ -35,3 +35,12 @@ def save_text(text: str, out_path: Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as file:
         file.write(text)
+
+
+def remove_page_numbers(text: str) -> str:
+    """Remove lines that contain nothing but a number (page numbers)."""
+    kept_lines = []
+    for line in text.splitlines():
+        if not line.strip().isdigit():
+            kept_lines.append(line)
+    return "\n".join(kept_lines)

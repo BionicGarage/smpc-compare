@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from smpc_compare.extract import extract_text, keep_annex_i
+from smpc_compare.extract import extract_text, keep_annex_i, save_text
 
 RAW = Path("data/raw")
 SMPC_PDF = RAW / "alecensa-epar-product-information_en.pdf"
@@ -43,3 +43,11 @@ def test_keep_annex_i_cuts_at_annex_ii():
 def test_keep_annex_i_without_annex_ii_returns_text():
     text = "4.1 Indications\n4.2 Posology"
     assert keep_annex_i(text) == text
+
+
+def test_save_text_writes_file(tmp_path):
+    # tmp_path is a fresh temporary folder that pytest creates for each test.
+    out_file = tmp_path / "interim" / "example.txt"
+    save_text("Überdosierung\n4.9 Overdose", out_file)
+    assert out_file.exists()
+    assert out_file.read_text(encoding="utf-8") == "Überdosierung\n4.9 Overdose"

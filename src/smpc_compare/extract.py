@@ -28,3 +28,10 @@ def keep_annex_i(text: str) -> str:
     if position == -1:
         return text
     return text[:position]
+
+
+def save_text(text: str, out_path: Path) -> None:
+    """Write text to the file out_path (UTF-8), creating folders if needed."""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as file:
+        file.write(text)

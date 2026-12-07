@@ -1,4 +1,4 @@
-"""Pilot run: compare Alecensa SmPC 4.3 with the FI rubric "Kontraindikationen".
+"""Pilot run: compare one Alecensa SmPC section with its Swiss FI rubric.
 
 Usage:  python -m smpc_compare.pilot
 Needs SMPC_API_KEY in .env. Run `python -m smpc_compare.cli` first.
@@ -19,9 +19,25 @@ RESULTS = Path("results")
 SECTION = "4.1"
 RUBRIC = "Indikationen/Anwendungsmöglichkeiten"
 
+
 def quote_found(quote: str, text: str) -> bool:
-    """True if the quote appears in the text, ignoring extra spaces and line breaks."""
+    """True if the quote appears in the text, ignoring extra spaces and line breaks.
+
+    An empty quote is never "found": every text contains the empty string,
+    so without this check an empty quote would always look correct.
+    """
+    if not quote.strip():
+        return False
     return " ".join(quote.split()) in " ".join(text.split())
+
+
+def quote_status(quote: str, text: str) -> str:
+    """Return a short label for the printout: no quote, found or NOT FOUND."""
+    if not quote.strip():
+        return "no quote"
+    if quote_found(quote, text):
+        return "found"
+    return "NOT FOUND"
 
 
 def main() -> None:
@@ -34,14 +50,14 @@ def main() -> None:
 
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
     rubric_name = RUBRIC.replace("/", "-")
-    out_path = RESULTS / f"alecensa_{rubric_name}_{stamp}.json"
+    out_path = RESULTS / f"alecensa_{SECTION}_{rubric_name}_{stamp}.json"
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"Model: {MODEL}\nSummary: {result['summary_de']}\n")
     for diff in result["differences"]:
         print(f"- [{diff['training_relevance']}] {diff['difference_type']}: {diff['description_de']}")
-        print(f"  SmPC quote found: {quote_found(diff['smpc_quote'], smpc_text)}")
-        print(f"  FI quote found:   {quote_found(diff['fi_quote'], fi_text)}")
+        print(f"  SmPC quote: {quote_status(diff['smpc_quote'], smpc_text)}")
+        print(f"  FI quote:   {quote_status(diff['fi_quote'], fi_text)}")
     usage = result["usage"]
     cost = usage["input_tokens"] * 4 / 1e6 + usage["output_tokens"] * 20 / 1e6
     print(f"\nTokens: {usage['input_tokens']} in / {usage['output_tokens']} out, about ${cost:.3f}")

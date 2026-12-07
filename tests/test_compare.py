@@ -4,7 +4,7 @@ import json
 from types import SimpleNamespace
 
 from smpc_compare.compare import build_user_message, compare_section
-from smpc_compare.pilot import quote_found
+from smpc_compare.pilot import quote_found, quote_status
 
 FAKE_ANSWER = {
     "ema_section": "4.3",
@@ -51,3 +51,16 @@ def test_quote_found_ignores_double_spaces():
     text = "Alecensa  ist  kontraindiziert\nbei Patienten"
     assert quote_found("Alecensa ist kontraindiziert bei Patienten", text)
     assert not quote_found("erfundenes Zitat", text)
+
+
+def test_empty_quote_is_never_found():
+    text = "Alecensa ist kontraindiziert"
+    assert not quote_found("", text)
+    assert not quote_found("   ", text)
+
+
+def test_quote_status_labels():
+    text = "Alecensa ist kontraindiziert"
+    assert quote_status("", text) == "no quote"
+    assert quote_status("ist kontraindiziert", text) == "found"
+    assert quote_status("erfunden", text) == "NOT FOUND"

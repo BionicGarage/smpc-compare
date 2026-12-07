@@ -22,7 +22,19 @@ focus on and which FI rubric usually corresponds to it.
 2. The two documents are structured differently. Before you report a statement
    as missing in one document, search the whole other document for it. If it is
    there but in a different place, report it as `located_elsewhere`.
-3. Report each difference once. If there are no relevant differences, return an
+3. Resolve cross-references before you compare. If a statement points to
+   another section (for example "see section 5.1 for selection criteria"),
+   read that section and compare the resulting content, such as the patient
+   population, not the wording. Report a difference only if the resolved
+   content still differs. If the documents themselves do not make clear
+   whether two criteria describe the same patients, report it and say in
+   `relevance_reason_de` exactly what an expert must check.
+4. Compare the authorised scope, not single words. What a document does not
+   authorise is off-label there. For example, if the FI indication does not
+   mention children or combination therapy, check the whole FI (posology,
+   paediatric population, clinical studies). If the FI nowhere authorises
+   that use, it is off-label in both documents and not a difference.
+5. Report each difference once. If there are no relevant differences, return an
    empty list. That is a valid and useful result, not a failure.
 
 # Difference types
@@ -49,6 +61,8 @@ focus on and which FI rubric usually corresponds to it.
   the safety population or different analysis time points of clinical studies,
   which can lead to different endpoint values or adverse reaction incidences;
   also different patient populations within the study data.
+  - Temporary authorisation ("befristet zugelassen", Art. 9a HMG) in the FI.
+    Trainers must mention it, but it does not change the content.
 - `low`: the meaning is the same and only the wording differs. Training
   materials would not need to change.
 

@@ -51,7 +51,7 @@
         "Befristet zugelassene Indikation",
         "Ordentlich zugelassene Indikation"
       ],
-      "mapping_type": "1:1",
+      "mapping_type": "1:n/n:1",
       "notes": "FI also states the temporary authorisation status here; no separate EMA section for it."
     },
     {
@@ -122,7 +122,7 @@
         "Stillzeit",
         "Fertilität"
       ],
-      "mapping_type": "1:1",
+      "mapping_type": "1:n/n:1",
       "notes": ""
     },
     {
@@ -160,7 +160,7 @@
       "fi_subrubrics": [
         "Behandlung"
       ],
-      "mapping_type": "1:1",
+      "mapping_type": "1:n/n:1",
       "notes": ""
     },
     {
@@ -175,7 +175,7 @@
         "Wirkungsmechanismus",
         "Klinische Wirksamkeit"
       ],
-      "mapping_type": "1:1",
+      "mapping_type": "1:n/n:1",
       "notes": ""
     },
     {
@@ -192,7 +192,7 @@
         "Elimination",
         "Kinetik spezieller Patientengruppen"
       ],
-      "mapping_type": "1:1",
+      "mapping_type": "1:n/n:1",
       "notes": ""
     },
     {

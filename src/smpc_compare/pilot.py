@@ -16,7 +16,8 @@ from smpc_compare.compare import MODEL, compare_section
 
 INTERIM = Path("data/interim")
 RESULTS = Path("results")
-
+SECTION = "4.1"
+RUBRIC = "Indikationen/Anwendungsmöglichkeiten"
 
 def quote_found(quote: str, text: str) -> bool:
     """True if the quote appears in the text, ignoring extra spaces and line breaks."""
@@ -29,10 +30,11 @@ def main() -> None:
     smpc_text = (INTERIM / "alecensa_smpc_en.txt").read_text(encoding="utf-8")
     fi_text = (INTERIM / "alecensa_fi_de.txt").read_text(encoding="utf-8")
 
-    result = compare_section(client, smpc_text, fi_text, "4.3", "Kontraindikationen")
+    result = compare_section(client, smpc_text, fi_text, SECTION, RUBRIC)
 
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
-    out_path = RESULTS / f"alecensa_4.3_{stamp}.json"
+    rubric_name = RUBRIC.replace("/", "-")
+    out_path = RESULTS / f"alecensa_{rubric_name}_{stamp}.json"
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"Model: {MODEL}\nSummary: {result['summary_de']}\n")

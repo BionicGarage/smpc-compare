@@ -43,7 +43,7 @@ focus on and which FI rubric usually corresponds to it.
     prior exposure to drug classes 1, 2 and 3", or a different patient
     population in the indication.
   - Therapy management, for example 48 hours of inpatient monitoring versus
-    outpatient treatment.
+    no inpatient monitoring required.
   - Warnings and precautions: any warning that is missing, added or different.
 - `medium`: differences in the presented data, for example a different size of
   the safety population or different analysis time points of clinical studies,
@@ -60,6 +60,10 @@ Explain your rating in `relevance_reason_de` in one or two sentences.
   English and the FI is German; this alone is never a difference.
 - Different cross-references ("see section 6.1" versus "see «Zusammensetzung»").
 - Formatting, order of sentences within the same section, Swiss spelling.
+- Use of synonymous expressions, such as "Kontraindikationen" and "Gegenanzeigen"
+- different registration numbers or dates
+- different marketing authorization holders
+
 
 Do not report these at all, not even as `low`.
 

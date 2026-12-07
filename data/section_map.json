@@ -1,0 +1,320 @@
+{
+  "description": "Content-based mapping of EMA SmPC sections to Swissmedic FI rubrics. Authored by Nikolaus (domain expert). Sub-rubrics are product-specific (here: Alecensa).",
+  "mapping_types": {
+    "1:1": "Content largely identical",
+    "1:n/n:1": "One section spread over several rubrics, or several sections combined in one rubric",
+    "none": "No corresponding section identified"
+  },
+  "sections": [
+    {
+      "ema_section": "1",
+      "ema_heading": "Name of the medicinal product",
+      "topic_de": "Arzneimittelname",
+      "fi_rubrics": [],
+      "fi_subrubrics": [],
+      "mapping_type": "1:1",
+      "notes": "Name is the FI document title (e.g. 'Alecensa®'), not a rubric."
+    },
+    {
+      "ema_section": "2",
+      "ema_heading": "Qualitative and quantitative composition",
+      "topic_de": "Wirkstoffe, quantitative Zusammensetzung, Hilfsstoffe mit bekannter Wirkung",
+      "fi_rubrics": [
+        "Zusammensetzung"
+      ],
+      "fi_subrubrics": [
+        "Wirkstoffe",
+        "Hilfsstoffe"
+      ],
+      "mapping_type": "1:n/n:1",
+      "notes": "EMA 2 and 6.1 are both covered by FI 'Zusammensetzung'."
+    },
+    {
+      "ema_section": "3",
+      "ema_heading": "Pharmaceutical form",
+      "topic_de": "Darreichungsform und Beschreibung der Arzneiform",
+      "fi_rubrics": [
+        "Darreichungsform und Wirkstoffmenge pro Einheit"
+      ],
+      "fi_subrubrics": [],
+      "mapping_type": "1:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "4.1",
+      "ema_heading": "Therapeutic indications",
+      "topic_de": "Therapeutische Indikationen",
+      "fi_rubrics": [
+        "Indikationen/Anwendungsmöglichkeiten"
+      ],
+      "fi_subrubrics": [
+        "Befristet zugelassene Indikation",
+        "Ordentlich zugelassene Indikation"
+      ],
+      "mapping_type": "1:1",
+      "notes": "FI also states the temporary authorisation status here; no separate EMA section for it."
+    },
+    {
+      "ema_section": "4.2",
+      "ema_heading": "Posology and method of administration",
+      "topic_de": "Dosierung, Therapiedauer, Dosisanpassungen, spezielle Patientengruppen, Art der Anwendung",
+      "fi_rubrics": [
+        "Dosierung/Anwendung"
+      ],
+      "fi_subrubrics": [
+        "Allgemeines",
+        "Übliche Dosierung",
+        "Therapiedauer",
+        "Dosisanpassung aufgrund unerwünschter Wirkungen/Interaktionen",
+        "Spezielle Dosierungsanweisungen",
+        "Verspätete Dosisgabe",
+        "Art der Anwendung"
+      ],
+      "mapping_type": "1:n/n:1",
+      "notes": "FI splits posology into more sub-rubrics than the SmPC."
+    },
+    {
+      "ema_section": "4.3",
+      "ema_heading": "Contraindications",
+      "topic_de": "Gegenanzeigen",
+      "fi_rubrics": [
+        "Kontraindikationen"
+      ],
+      "fi_subrubrics": [],
+      "mapping_type": "1:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "4.4",
+      "ema_heading": "Special warnings and precautions for use",
+      "topic_de": "Warnhinweise und Vorsichtsmassnahmen",
+      "fi_rubrics": [
+        "Warnhinweise und Vorsichtsmassnahmen"
+      ],
+      "fi_subrubrics": [],
+      "mapping_type": "1:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "4.5",
+      "ema_heading": "Interaction with other medicinal products and other forms of interaction",
+      "topic_de": "Arzneimittelinteraktionen und sonstige Wechselwirkungen",
+      "fi_rubrics": [
+        "Interaktionen"
+      ],
+      "fi_subrubrics": [
+        "Wirkungen von Alecensa auf andere Arzneimittel",
+        "Wirkungen anderer Arzneimittel auf Alecensa"
+      ],
+      "mapping_type": "1:n/n:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "4.6",
+      "ema_heading": "Fertility, pregnancy and lactation",
+      "topic_de": "Fertilität, Schwangerschaft, Stillzeit und Kontrazeption",
+      "fi_rubrics": [
+        "Schwangerschaft, Stillzeit"
+      ],
+      "fi_subrubrics": [
+        "Frauen und Männer im fortpflanzungsfähigen Alter/Empfängnisverhütung",
+        "Schwangerschaft",
+        "Stillzeit",
+        "Fertilität"
+      ],
+      "mapping_type": "1:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "4.7",
+      "ema_heading": "Effects on ability to drive and use machines",
+      "topic_de": "Auswirkungen auf die Verkehrstüchtigkeit und das Bedienen von Maschinen",
+      "fi_rubrics": [
+        "Wirkung auf die Fahrtüchtigkeit und auf das Bedienen von Maschinen"
+      ],
+      "fi_subrubrics": [],
+      "mapping_type": "1:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "4.8",
+      "ema_heading": "Undesirable effects",
+      "topic_de": "Unerwünschte Wirkungen, Häufigkeiten, Sicherheitsprofil und spezifische Nebenwirkungen",
+      "fi_rubrics": [
+        "Unerwünschte Wirkungen"
+      ],
+      "fi_subrubrics": [
+        "Beschreibung spezifischer unerwünschter Wirkungen",
+        "Unerwünschte Wirkungen nach Markteinführung"
+      ],
+      "mapping_type": "1:n/n:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "4.9",
+      "ema_heading": "Overdose",
+      "topic_de": "Symptome und Behandlung einer Überdosierung",
+      "fi_rubrics": [
+        "Überdosierung"
+      ],
+      "fi_subrubrics": [
+        "Behandlung"
+      ],
+      "mapping_type": "1:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "5.1",
+      "ema_heading": "Pharmacodynamic properties",
+      "topic_de": "Pharmakodynamik, Wirkmechanismus und klinische Wirksamkeit",
+      "fi_rubrics": [
+        "Eigenschaften/Wirkungen"
+      ],
+      "fi_subrubrics": [
+        "ATC-Code",
+        "Wirkungsmechanismus",
+        "Klinische Wirksamkeit"
+      ],
+      "mapping_type": "1:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "5.2",
+      "ema_heading": "Pharmacokinetic properties",
+      "topic_de": "Pharmakokinetik und Kinetik spezieller Patientengruppen",
+      "fi_rubrics": [
+        "Pharmakokinetik"
+      ],
+      "fi_subrubrics": [
+        "Absorption",
+        "Distribution",
+        "Metabolismus",
+        "Elimination",
+        "Kinetik spezieller Patientengruppen"
+      ],
+      "mapping_type": "1:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "5.3",
+      "ema_heading": "Preclinical safety data",
+      "topic_de": "Präklinische Sicherheitsdaten",
+      "fi_rubrics": [
+        "Präklinische Daten"
+      ],
+      "fi_subrubrics": [],
+      "mapping_type": "1:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "6.1",
+      "ema_heading": "List of excipients",
+      "topic_de": "Vollständige Liste der Hilfsstoffe",
+      "fi_rubrics": [
+        "Zusammensetzung"
+      ],
+      "fi_subrubrics": [
+        "Hilfsstoffe"
+      ],
+      "mapping_type": "1:n/n:1",
+      "notes": "See EMA 2."
+    },
+    {
+      "ema_section": "6.2",
+      "ema_heading": "Incompatibilities",
+      "topic_de": "Inkompatibilitäten",
+      "fi_rubrics": [],
+      "fi_subrubrics": [],
+      "mapping_type": "none",
+      "notes": "No separate FI rubric."
+    },
+    {
+      "ema_section": "6.3",
+      "ema_heading": "Shelf life",
+      "topic_de": "Haltbarkeit",
+      "fi_rubrics": [
+        "Sonstige Hinweise"
+      ],
+      "fi_subrubrics": [
+        "Haltbarkeit"
+      ],
+      "mapping_type": "1:n/n:1",
+      "notes": "EMA 6.3-6.5 are collected under FI 'Sonstige Hinweise'."
+    },
+    {
+      "ema_section": "6.4",
+      "ema_heading": "Special precautions for storage",
+      "topic_de": "Besondere Lagerungshinweise",
+      "fi_rubrics": [
+        "Sonstige Hinweise"
+      ],
+      "fi_subrubrics": [
+        "Besondere Lagerungshinweise"
+      ],
+      "mapping_type": "1:n/n:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "6.5",
+      "ema_heading": "Nature and contents of container",
+      "topic_de": "Art und Inhalt des Behältnisses",
+      "fi_rubrics": [
+        "Packungen"
+      ],
+      "fi_subrubrics": [],
+      "mapping_type": "1:n/n:1",
+      "notes": "FI 'Packungen' gives pack sizes, not necessarily the container type."
+    },
+    {
+      "ema_section": "6.6",
+      "ema_heading": "Special precautions for disposal",
+      "topic_de": "Besondere Vorsichtsmassnahmen für die Beseitigung",
+      "fi_rubrics": [],
+      "fi_subrubrics": [],
+      "mapping_type": "none",
+      "notes": "No clear separate FI rubric."
+    },
+    {
+      "ema_section": "7",
+      "ema_heading": "Marketing authorisation holder",
+      "topic_de": "Zulassungsinhaber",
+      "fi_rubrics": [
+        "Zulassungsinhaberin"
+      ],
+      "fi_subrubrics": [],
+      "mapping_type": "1:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "8",
+      "ema_heading": "Marketing authorisation number(s)",
+      "topic_de": "Zulassungsnummer(n)",
+      "fi_rubrics": [
+        "Zulassungsnummer"
+      ],
+      "fi_subrubrics": [],
+      "mapping_type": "1:1",
+      "notes": ""
+    },
+    {
+      "ema_section": "9",
+      "ema_heading": "Date of first authorisation/renewal of the authorisation",
+      "topic_de": "Datum der Erstzulassung bzw. Verlängerung",
+      "fi_rubrics": [],
+      "fi_subrubrics": [],
+      "mapping_type": "none",
+      "notes": "No direct FI rubric."
+    },
+    {
+      "ema_section": "10",
+      "ema_heading": "Date of revision of the text",
+      "topic_de": "Datum der letzten Textrevision",
+      "fi_rubrics": [
+        "Stand der Information"
+      ],
+      "fi_subrubrics": [],
+      "mapping_type": "1:1",
+      "notes": ""
+    }
+  ]
+}

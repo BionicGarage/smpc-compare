@@ -1,0 +1,50 @@
+"""Pilot run: compare Alecensa SmPC 4.3 with the FI rubric "Kontraindikationen".
+
+Usage:  python -m smpc_compare.pilot
+Needs SMPC_API_KEY in .env. Run `python -m smpc_compare.cli` first.
+"""
+
+import json
+import os
+from datetime import datetime
+from pathlib import Path
+
+import anthropic
+from dotenv import load_dotenv
+
+from smpc_compare.compare import MODEL, compare_section
+
+INTERIM = Path("data/interim")
+RESULTS = Path("results")
+
+
+def quote_found(quote: str, text: str) -> bool:
+    """True if the quote appears in the text, ignoring extra spaces and line breaks."""
+    return " ".join(quote.split()) in " ".join(text.split())
+
+
+def main() -> None:
+    load_dotenv()
+    client = anthropic.Anthropic(api_key=os.getenv("SMPC_API_KEY"))
+    smpc_text = (INTERIM / "alecensa_smpc_en.txt").read_text(encoding="utf-8")
+    fi_text = (INTERIM / "alecensa_fi_de.txt").read_text(encoding="utf-8")
+
+    result = compare_section(client, smpc_text, fi_text, "4.3", "Kontraindikationen")
+
+    stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
+    out_path = RESULTS / f"alecensa_4.3_{stamp}.json"
+    out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(f"Model: {MODEL}\nSummary: {result['summary_de']}\n")
+    for diff in result["differences"]:
+        print(f"- [{diff['training_relevance']}] {diff['difference_type']}: {diff['description_de']}")
+        print(f"  SmPC quote found: {quote_found(diff['smpc_quote'], smpc_text)}")
+        print(f"  FI quote found:   {quote_found(diff['fi_quote'], fi_text)}")
+    usage = result["usage"]
+    cost = usage["input_tokens"] * 4 / 1e6 + usage["output_tokens"] * 20 / 1e6
+    print(f"\nTokens: {usage['input_tokens']} in / {usage['output_tokens']} out, about ${cost:.3f}")
+    print(f"Saved {out_path}")
+
+
+if __name__ == "__main__":
+    main()

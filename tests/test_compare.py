@@ -3,8 +3,8 @@
 import json
 from types import SimpleNamespace
 
-from smpc_compare.compare import build_user_message, compare_section
-from smpc_compare.pilot import quote_found, quote_status
+from smpc_compare.compare import build_user_content, compare_section
+from smpc_compare.pilot import estimate_cost, quote_found, quote_status
 
 FAKE_ANSWER = {
     "ema_section": "4.3",
@@ -23,7 +23,12 @@ class FakeMessages:
         return SimpleNamespace(
             stop_reason="end_turn",
             content=[SimpleNamespace(type="text", text=json.dumps(FAKE_ANSWER))],
-            usage=SimpleNamespace(input_tokens=100, output_tokens=20),
+            usage=SimpleNamespace(
+                input_tokens=100,
+                cache_creation_input_tokens=50,
+                cache_read_input_tokens=None,
+                output_tokens=20,
+            ),
         )
 
 
@@ -36,15 +41,29 @@ def test_compare_section_returns_parsed_json_and_usage():
     client = FakeClient()
     result = compare_section(client, "SmPC text", "FI text", "4.3", "Kontraindikationen")
     assert result["differences"] == []
-    assert result["usage"] == {"input_tokens": 100, "output_tokens": 20}
+    assert result["usage"] == {
+        "input_tokens": 100,
+        "cache_write_tokens": 50,
+        "cache_read_tokens": 0,
+        "output_tokens": 20,
+    }
     request = client.beta.messages.last_request
     assert request["output_config"]["format"]["type"] == "json_schema"
 
 
-def test_user_message_contains_focus_and_both_documents():
-    message = build_user_message("SMPC", "FI", "4.3", "Kontraindikationen")
-    assert "4.3" in message and "«Kontraindikationen»" in message
-    assert "<smpc>\nSMPC\n</smpc>" in message and "<fi>\nFI\n</fi>" in message
+def test_documents_come_first_and_are_cached():
+    documents, focus = build_user_content("SMPC", "FI", "4.3", "Kontraindikationen")
+    assert "<smpc>\nSMPC\n</smpc>" in documents["text"]
+    assert "<fi>\nFI\n</fi>" in documents["text"]
+    assert documents["cache_control"] == {"type": "ephemeral"}
+    assert "4.3" in focus["text"] and "«Kontraindikationen»" in focus["text"]
+    assert "cache_control" not in focus
+
+
+def test_documents_block_is_identical_for_every_section():
+    first = build_user_content("SMPC", "FI", "4.1", "Indikationen")
+    second = build_user_content("SMPC", "FI", "4.4", "Warnhinweise")
+    assert first[0] == second[0]
 
 
 def test_quote_found_ignores_double_spaces():
@@ -64,3 +83,8 @@ def test_quote_status_labels():
     assert quote_status("", text) == "no quote"
     assert quote_status("ist kontraindiziert", text) == "found"
     assert quote_status("erfunden", text) == "NOT FOUND"
+
+
+def test_estimate_cost_uses_cheaper_cache_reads():
+    usage = {"input_tokens": 0, "cache_write_tokens": 0, "cache_read_tokens": 1_000_000, "output_tokens": 0}
+    assert estimate_cost(usage) == 0.20

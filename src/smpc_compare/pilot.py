@@ -1,4 +1,4 @@
-"""Pilot run: compare one Alecensa SmPC section with its Swiss FI rubric.
+"""Compare the Alecensa SmPC sections with their Swiss FI rubrics, one by one.
 
 Usage:  python -m smpc_compare.pilot
 Needs SMPC_API_KEY in .env. Run `python -m smpc_compare.cli` first.
@@ -13,11 +13,13 @@ import anthropic
 from dotenv import load_dotenv
 
 from smpc_compare.compare import MODEL, compare_section
+from smpc_compare.section_map import load_section_map
 
 INTERIM = Path("data/interim")
 RESULTS = Path("results")
-SECTION = "4.1"
-RUBRIC = "Indikationen/Anwendungsmöglichkeiten"
+SECTION_MAP_FILE = Path("data/section_map.json")
+# Start with the clinical sections, which matter most for training materials.
+SECTIONS = ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9"]
 
 
 def quote_found(quote: str, text: str) -> bool:
@@ -40,28 +42,53 @@ def quote_status(quote: str, text: str) -> str:
     return "NOT FOUND"
 
 
-def main() -> None:
-    load_dotenv()
-    client = anthropic.Anthropic(api_key=os.getenv("SMPC_API_KEY"))
-    smpc_text = (INTERIM / "alecensa_smpc_en.txt").read_text(encoding="utf-8")
-    fi_text = (INTERIM / "alecensa_fi_de.txt").read_text(encoding="utf-8")
+def estimate_cost(usage: dict) -> float:
+    """Return the cost in US dollars (Opus 5.5 prices per million tokens)."""
+    return (
+        usage["input_tokens"] * 4
+        + usage["cache_write_tokens"] * 5
+        + usage["cache_read_tokens"] * 0.20
+        + usage["output_tokens"] * 20
+    ) / 1_000_000
 
-    result = compare_section(client, smpc_text, fi_text, SECTION, RUBRIC)
+
+def run_section(client, smpc_text: str, fi_text: str, section: str, rubric: str) -> float:
+    """Compare one section, save the result, print it and return its cost."""
+    result = compare_section(client, smpc_text, fi_text, section, rubric)
 
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
-    rubric_name = RUBRIC.replace("/", "-")
-    out_path = RESULTS / f"alecensa_{SECTION}_{rubric_name}_{stamp}.json"
+    rubric_name = rubric.replace("/", "-")
+    out_path = RESULTS / f"alecensa_{section}_{rubric_name}_{stamp}.json"
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"Model: {MODEL}\nSummary: {result['summary_de']}\n")
+    print(f"\n=== {section} ↔ {rubric} ===")
+    print(f"Summary: {result['summary_de']}\n")
     for diff in result["differences"]:
         print(f"- [{diff['training_relevance']}] {diff['difference_type']}: {diff['description_de']}")
         print(f"  SmPC quote: {quote_status(diff['smpc_quote'], smpc_text)}")
         print(f"  FI quote:   {quote_status(diff['fi_quote'], fi_text)}")
     usage = result["usage"]
-    cost = usage["input_tokens"] * 4 / 1e6 + usage["output_tokens"] * 20 / 1e6
-    print(f"\nTokens: {usage['input_tokens']} in / {usage['output_tokens']} out, about ${cost:.3f}")
+    cost = estimate_cost(usage)
+    print(f"Tokens: {usage}, about ${cost:.3f}")
     print(f"Saved {out_path}")
+    return cost
+
+
+def main() -> None:
+    load_dotenv()
+    client = anthropic.Anthropic(api_key=os.getenv("SMPC_API_KEY"))
+    smpc_text = (INTERIM / "alecensa_smpc_en.txt").read_text(encoding="utf-8")
+    fi_text = (INTERIM / "alecensa_fi_de.txt").read_text(encoding="utf-8")
+    section_map = load_section_map(SECTION_MAP_FILE)
+    print(f"Model: {MODEL}")
+
+    total_cost = 0
+    for section in SECTIONS:
+        rubrics = section_map[section]
+        rubric = ", ".join(rubrics)
+        cost = run_section(client, smpc_text, fi_text, section, rubric)
+        total_cost += cost
+    print(f"\nTotal cost: about ${total_cost:.2f}")
 
 
 if __name__ == "__main__":

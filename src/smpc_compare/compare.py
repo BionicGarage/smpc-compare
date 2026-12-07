@@ -7,14 +7,31 @@ PROMPTS = Path("prompts")
 MODEL = "claude-opus-5-5"
 
 
-def build_user_message(smpc_text: str, fi_text: str, section: str, rubric: str) -> str:
-    """Return the user message: the focus pair plus both full documents."""
-    return (
-        f"Focus: EMA SmPC section {section} and Swiss FI rubric «{rubric}».\n"
-        "Both full documents follow as reference.\n\n"
-        f"<smpc>\n{smpc_text}\n</smpc>\n\n"
-        f"<fi>\n{fi_text}\n</fi>"
-    )
+def build_documents(smpc_text: str, fi_text: str) -> str:
+    """Return both full documents. This part is the same for every section."""
+    return f"<smpc>\n{smpc_text}\n</smpc>\n\n<fi>\n{fi_text}\n</fi>"
+
+
+def build_focus(section: str, rubric: str) -> str:
+    """Return the instruction that changes from section to section."""
+    return f"Focus: EMA SmPC section {section} and Swiss FI rubric «{rubric}»."
+
+
+def build_user_content(smpc_text: str, fi_text: str, section: str, rubric: str) -> list:
+    """Return the user message as two blocks: documents first, then the focus.
+
+    The documents block is marked for prompt caching. Because it comes first
+    and never changes, the next section's request can read it from the cache
+    instead of paying for all ~60,000 document tokens again.
+    """
+    return [
+        {
+            "type": "text",
+            "text": build_documents(smpc_text, fi_text),
+            "cache_control": {"type": "ephemeral"},
+        },
+        {"type": "text", "text": build_focus(section, rubric)},
+    ]
 
 
 def compare_section(client, smpc_text: str, fi_text: str, section: str, rubric: str) -> dict:
@@ -26,7 +43,7 @@ def compare_section(client, smpc_text: str, fi_text: str, section: str, rubric: 
         model=MODEL,
         max_tokens=16000,
         system=system_prompt,
-        messages=[{"role": "user", "content": build_user_message(smpc_text, fi_text, section, rubric)}],
+        messages=[{"role": "user", "content": build_user_content(smpc_text, fi_text, section, rubric)}],
         output_config={"effort": "high", "format": {"type": "json_schema", "schema": schema}},
         # If a safety filter declines, the API retries on a suitable fallback model.
         betas=["server-side-fallback-2026-07-01"],
@@ -39,6 +56,8 @@ def compare_section(client, smpc_text: str, fi_text: str, section: str, rubric: 
     result = json.loads(text)
     result["usage"] = {
         "input_tokens": response.usage.input_tokens,
+        "cache_write_tokens": response.usage.cache_creation_input_tokens or 0,
+        "cache_read_tokens": response.usage.cache_read_input_tokens or 0,
         "output_tokens": response.usage.output_tokens,
     }
     return result

@@ -61,14 +61,17 @@ advise a patient differently because of this difference?
     monitoring required.
   - Warnings and precautions: a warning or a required action that is missing,
     added or different.
-- `medium`: no, but one text gives additional data that add medical context,
-  for example a different size of the safety population, other analysis time
-  points or other patient populations in the study data.
+- `medium`: no, but one text presents additional or different data that add
+  medical context, for example incidences by severity grade, a different size
+  of the safety population, other analysis time points or other patient
+  populations in the study data.
   - Temporary authorisation ("befristet zugelassen", Art. 9a HMG) in the FI.
     Trainers must mention it, but it does not change the content.
-- `low`: no, and the difference has no practical value. For example, one text
-  says that no studies were performed and the other says nothing about it, or
-  the wording differs but leads to the same action in practice.
+- `low`: no, and the difference has no practical value. For example:
+  - One text states that no data or studies exist, and the other says nothing
+    about it. The absence of data is not additional data.
+  - The texts differ in wording or in who carries out a measure, but both aim
+    at the same clinical outcome.
 
 Explain your rating in `relevance_reason_de` in one or two sentences.
 

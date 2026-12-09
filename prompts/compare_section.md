@@ -50,21 +50,25 @@ focus on and which FI rubric usually corresponds to it.
 
 # Training relevance
 
-- `high`: differences that change what a healthcare professional may or must do:
-  - Indication, for example use "after x prior therapies" versus use "after
-    prior exposure to drug classes 1, 2 and 3", or a different patient
-    population in the indication.
-  - Therapy management, for example 48 hours of inpatient monitoring versus
-    no inpatient monitoring required.
-  - Warnings and precautions: any warning that is missing, added or different.
-- `medium`: differences in the presented data, for example a different size of
-  the safety population or different analysis time points of clinical studies,
-  which can lead to different endpoint values or adverse reaction incidences;
-  also different patient populations within the study data.
+Ask one question first: would a healthcare professional treat, monitor or
+advise a patient differently because of this difference?
+
+- `high`: yes. The two texts lead to different recommendations on treatment or
+  use. For example:
+  - Indication: use "after x prior therapies" versus use "after prior exposure
+    to drug classes 1, 2 and 3", or a different patient population.
+  - Therapy management: 48 hours of inpatient monitoring versus no inpatient
+    monitoring required.
+  - Warnings and precautions: a warning or a required action that is missing,
+    added or different.
+- `medium`: no, but one text gives additional data that add medical context,
+  for example a different size of the safety population, other analysis time
+  points or other patient populations in the study data.
   - Temporary authorisation ("befristet zugelassen", Art. 9a HMG) in the FI.
     Trainers must mention it, but it does not change the content.
-- `low`: the meaning is the same and only the wording differs. Training
-  materials would not need to change.
+- `low`: no, and the difference has no practical value. For example, one text
+  says that no studies were performed and the other says nothing about it, or
+  the wording differs but leads to the same action in practice.
 
 Explain your rating in `relevance_reason_de` in one or two sentences.
 

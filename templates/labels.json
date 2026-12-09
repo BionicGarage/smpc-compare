@@ -1,0 +1,6 @@
+{
+  "de": {"quotes": "Zitate aus FI und SmPC", "found_in": "Fundstellen", "no_quote": "Keine Angabe"},
+  "fr": {"quotes": "Citations de la FI et du SmPC", "found_in": "Passages", "no_quote": "Aucune mention"},
+  "it": {"quotes": "Citazioni dalla FI e dall'SmPC", "found_in": "Passaggi", "no_quote": "Nessuna indicazione"},
+  "en": {"quotes": "Quotes from the FI and the SmPC", "found_in": "Found in", "no_quote": "Not mentioned"}
+}

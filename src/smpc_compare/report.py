@@ -21,6 +21,13 @@ def render_quotes(finding: dict, labels: dict) -> str:
     return f'<div class="q">{cells}</div>'
 
 
+def find_places(findings: list) -> str:
+    """Return the FI rubrics of the findings, each only once."""
+    rubrics = [finding["rubric"] for finding in findings]
+    # The keys of a dictionary are unique and keep their order.
+    return " · ".join(dict.fromkeys(rubrics))
+
+
 def render_card(group: dict, labels: dict) -> str:
     """Return one group of high or medium relevance as a highlighted box."""
     level = group["relevance"]
@@ -29,5 +36,29 @@ def render_card(group: dict, labels: dict) -> str:
 <span class="badge">{level.upper()}</span>
 <h3>{escape(group["topic"])}</h3>
 <p>{escape(group["summary"])}</p>
+<p class="loc">{labels["found_in"]}: {escape(find_places(group["findings"]))}</p>
 <details><summary>{labels["quotes"]}</summary>{quotes}</details>
 </article>"""
+
+
+def render_low_list(groups: list) -> str:
+    """Return the groups of low relevance as a plain list."""
+    items = ""
+    for group in groups:
+        topic = escape(group["topic"])
+        summary = escape(group["summary"])
+        items += f"<li>{topic}: {summary}</li>"
+    return f"<ul>{items}</ul>"
+
+
+def render_section(rubric: str, groups: list, labels: dict) -> str:
+    """Return one FI rubric: high first, then medium, then the plain low list."""
+    html = f"<section><h2>{escape(rubric)}</h2>"
+    for level in ["high", "medium"]:
+        for group in groups:
+            if group["relevance"] == level:
+                html += render_card(group, labels)
+    low_groups = [group for group in groups if group["relevance"] == "low"]
+    if low_groups:
+        html += f'<div class="low"><h4>Low</h4>{render_low_list(low_groups)}</div>'
+    return html + "</section>"

@@ -12,6 +12,12 @@ def find_fi_status(fi_text: str) -> str:
     return matches[-1] if matches else ""
 
 
+def find_fi_version(fi_text: str) -> str:
+    """Return the version number of the FI, for example "LLD V012", or "" if there is none."""
+    match = re.search(r"LLD\s*V\s*\d+", fi_text)
+    return match.group() if match else ""
+
+
 def find_pdf_date(pdf_path) -> str:
     """Return the date when the PDF was last changed, for example "2025-11-10", or ""."""
     metadata = PdfReader(pdf_path).metadata

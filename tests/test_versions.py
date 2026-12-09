@@ -2,7 +2,7 @@
 
 from pypdf import PdfWriter
 
-from smpc_compare.versions import find_fi_status, find_pdf_date
+from smpc_compare.versions import find_fi_status, find_fi_version, find_pdf_date
 
 
 def test_fi_status_is_the_line_after_the_heading():
@@ -11,6 +11,14 @@ def test_fi_status_is_the_line_after_the_heading():
 
 def test_missing_fi_status_is_empty():
     assert find_fi_status("Zulassungsinhaberin\nBasel.") == ""
+
+
+def test_fi_version_is_the_lld_number():
+    assert find_fi_version("Mai 2026.\nLLD V012\n") == "LLD V012"
+
+
+def test_missing_fi_version_is_empty():
+    assert find_fi_version("Mai 2026.") == ""
 
 
 def save_pdf(path, metadata):

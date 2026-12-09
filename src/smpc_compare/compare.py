@@ -34,16 +34,16 @@ def build_user_content(smpc_text: str, fi_text: str, section: str, rubric: str) 
     ]
 
 
-def compare_section(client, smpc_text: str, fi_text: str, section: str, rubric: str) -> dict:
-    """Ask Claude for the differences and return them as a dictionary."""
-    system_prompt = (PROMPTS / "compare_section.md").read_text(encoding="utf-8")
-    schema = json.loads((PROMPTS / "comparison_schema.json").read_text(encoding="utf-8"))
+def ask_claude(client, prompt_file: str, schema_file: str, content) -> dict:
+    """Send one request to Claude and return the JSON answer as a dictionary."""
+    system_prompt = (PROMPTS / prompt_file).read_text(encoding="utf-8")
+    schema = json.loads((PROMPTS / schema_file).read_text(encoding="utf-8"))
 
     response = client.beta.messages.create(
         model=MODEL,
         max_tokens=16000,
         system=system_prompt,
-        messages=[{"role": "user", "content": build_user_content(smpc_text, fi_text, section, rubric)}],
+        messages=[{"role": "user", "content": content}],
         output_config={"effort": "high", "format": {"type": "json_schema", "schema": schema}},
         # If a safety filter declines, the API retries on a suitable fallback model.
         betas=["server-side-fallback-2026-07-01"],
@@ -61,3 +61,9 @@ def compare_section(client, smpc_text: str, fi_text: str, section: str, rubric: 
         "output_tokens": response.usage.output_tokens,
     }
     return result
+
+
+def compare_section(client, smpc_text: str, fi_text: str, section: str, rubric: str) -> dict:
+    """Ask Claude for the differences and return them as a dictionary."""
+    content = build_user_content(smpc_text, fi_text, section, rubric)
+    return ask_claude(client, "compare_section.md", "comparison_schema.json", content)

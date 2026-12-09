@@ -64,7 +64,7 @@ def run_section(client, smpc_text: str, fi_text: str, section: str, rubric: str)
     print(f"\n=== {section} ↔ {rubric} ===")
     print(f"Summary: {result['summary_de']}\n")
     for diff in result["differences"]:
-        print(f"- [{diff['training_relevance']}] {diff['difference_type']}: {diff['description_de']}")
+        print(f"- [{diff['relevance']}] {diff['difference_type']}: {diff['description_de']}")
         print(f"  SmPC quote: {quote_status(diff['smpc_quote'], smpc_text)}")
         print(f"  FI quote:   {quote_status(diff['fi_quote'], fi_text)}")
     usage = result["usage"]

@@ -11,17 +11,17 @@
         "properties": {
           "difference_type": {
             "type": "string",
-            "enum": ["only_in_smpc", "only_in_fi", "content_differs", "stringency_differs", "located_elsewhere"]
+            "enum": ["only_in_smpc", "only_in_fi", "content_differs", "stringency_differs"]
           },
           "topic": {"type": "string"},
           "description_de": {"type": "string"},
-          "training_relevance": {"type": "string", "enum": ["high", "medium", "low"]},
+          "relevance": {"type": "string", "enum": ["high", "medium", "low"]},
           "relevance_reason_de": {"type": "string"},
           "smpc_quote": {"type": "string"},
           "fi_quote": {"type": "string"},
           "fi_location": {"type": "string"}
         },
-        "required": ["difference_type", "topic", "description_de", "training_relevance",
+        "required": ["difference_type", "topic", "description_de", "relevance",
                      "relevance_reason_de", "smpc_quote", "fi_quote", "fi_location"],
         "additionalProperties": false
       }

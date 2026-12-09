@@ -489,10 +489,10 @@
       "smpc_quote": "In vitro studies indicate that neither alectinib nor its major active metabolite (M4) inhibits CYP1A2, CYP2B6, CYP2C9, CYP2C19, or CYP2D6 at clinically relevant concentrations.",
       "fi_quote": "",
       "fi_location": "Interaktionen",
-      "correct": true,
-      "gold_relevance": "low",
+      "correct": false,
+      "gold_relevance": null,
       "duplicate_of": null,
-      "comment": "Rated by Nikolaus: Because content is identical and only relative location in the respective label is different, this difference doesn't need to be highlighted, has no impact on therapy management, and no influence on training assets."
+      "comment": "Rated by Nikolaus: Because content is identical and only relative location in the respective label is different, this difference doesn't need to be highlighted, has no impact on therapy management, and no influence on training assets. 2026-12-09: Nikolaus decided that the same content in a different place is not a difference."
     },
     {
       "id": "4.5-09",
@@ -505,10 +505,10 @@
       "smpc_quote": "Based on in vitro data, alectinib is not a substrate of P-gp. Alectinib and M4 are not substrates of BCRP or organic anion-transporting polypeptide (OATP) 1B1/B3.",
       "fi_quote": "",
       "fi_location": "Interaktionen",
-      "correct": true,
-      "gold_relevance": "low",
+      "correct": false,
+      "gold_relevance": null,
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-09: Nikolaus decided that the same content in a different place is not a difference."
     },
     {
       "id": "4.6-01",

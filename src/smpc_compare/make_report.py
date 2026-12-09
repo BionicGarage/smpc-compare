@@ -1,0 +1,63 @@
+"""Create the HTML report from the newest results.
+
+Usage:  python -m smpc_compare.make_report [de|fr|it|en]
+Needs SMPC_API_KEY in .env. Run `python -m smpc_compare.pilot` first.
+"""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+import anthropic
+from dotenv import load_dotenv
+
+from smpc_compare.merge import merge_findings
+from smpc_compare.pilot import INTERIM, RESULTS, SECTION_MAP_FILE, SECTIONS, estimate_cost
+from smpc_compare.report import render_header, render_page
+from smpc_compare.section_map import load_section_map
+from smpc_compare.versions import find_fi_status, find_fi_version
+
+TEMPLATES = Path("templates")
+
+
+def load_findings(results_dir: Path, section_map: dict) -> list:
+    """Return the findings of the newest result of each section."""
+    findings = []
+    for section in SECTIONS:
+        newest = sorted(results_dir.glob(f"alecensa_{section}_*.json"))[-1]
+        result = json.loads(newest.read_text(encoding="utf-8"))
+        for number, finding in enumerate(result["differences"], start=1):
+            finding["id"] = f"{section}-{number:02d}"
+            finding["section"] = section
+            finding["rubric"] = ", ".join(section_map[section])
+            findings.append(finding)
+    return findings
+
+
+def find_versions() -> dict:
+    """Return the version of the FI and the date of the SmPC."""
+    fi_text = (INTERIM / "alecensa_fi_de.txt").read_text(encoding="utf-8")
+    sources = json.loads(Path("data/sources.json").read_text(encoding="utf-8"))
+    fi_version = find_fi_version(fi_text) or f"Stand der Information {find_fi_status(fi_text)}"
+    return {"fi": fi_version, "smpc": f"EMA, {sources['alecensa']['smpc_en']['last_updated']}"}
+
+
+def main() -> None:
+    load_dotenv()
+    language = sys.argv[1] if len(sys.argv) > 1 else "de"
+    labels = json.loads((TEMPLATES / "labels.json").read_text(encoding="utf-8"))[language]
+    css = (TEMPLATES / "report.css").read_text(encoding="utf-8")
+    findings = load_findings(RESULTS, load_section_map(SECTION_MAP_FILE))
+    client = anthropic.Anthropic(api_key=os.getenv("SMPC_API_KEY"))
+    merged = merge_findings(client, findings, language)
+    groups = merged["groups"]
+    header = render_header("Alecensa", find_versions(), groups, labels)
+    out_path = RESULTS / f"report_alecensa_{language}.html"
+    out_path.write_text(render_page(header, groups, css, labels, language), encoding="utf-8")
+    print(f"{len(findings)} findings -> {len(groups)} topics")
+    print(f"Saved {out_path}, about ${estimate_cost(merged['usage']):.2f}")
+
+
+if __name__ == "__main__":
+    main()

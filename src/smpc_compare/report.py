@@ -62,3 +62,28 @@ def render_section(rubric: str, groups: list, labels: dict) -> str:
     if low_groups:
         html += f'<div class="low"><h4>Low</h4>{render_low_list(low_groups)}</div>'
     return html + "</section>"
+
+
+def render_header(product: str, versions: dict, groups: list, labels: dict) -> str:
+    """Return the title, the compared versions, the counts and the key differences."""
+    numbers = ""
+    for level, count in count_relevance(groups).items():
+        numbers += f'<div class="{level[0]}"><b>{count}</b>{level.capitalize()}</div>'
+    topics = [escape(group["topic"]) for group in groups if group["relevance"] == "high"]
+    key_points = "".join(f"<li>{topic}</li>" for topic in topics)
+    return f"""<h1>{escape(product)}: {labels["title"]}</h1>
+<p class="sub">FI: {escape(versions["fi"])}<br>SmPC: {escape(versions["smpc"])}</p>
+<div class="counts">{numbers}</div>
+<div class="top"><h2>{labels["key_points"]}</h2><ol>{key_points}</ol></div>"""
+
+
+def render_page(header: str, groups: list, css: str, labels: dict, language: str) -> str:
+    """Return the complete HTML page, with the FI rubrics in the order of the groups."""
+    sections = ""
+    rubrics = [group["findings"][0]["rubric"] for group in groups]
+    for rubric in dict.fromkeys(rubrics):
+        members = [group for group in groups if group["findings"][0]["rubric"] == rubric]
+        sections += render_section(rubric, members, labels)
+    return f"""<!DOCTYPE html><html lang="{language}"><head><meta charset="utf-8">
+<title>{labels["title"]}</title><style>{css}</style></head>
+<body><main>{header}{sections}<footer>{labels["footer"]}</footer></main></body></html>"""

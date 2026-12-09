@@ -1,6 +1,34 @@
 {
-  "de": {"quotes": "Zitate aus FI und SmPC", "found_in": "Fundstellen", "no_quote": "Keine Angabe"},
-  "fr": {"quotes": "Citations de la FI et du SmPC", "found_in": "Passages", "no_quote": "Aucune mention"},
-  "it": {"quotes": "Citazioni dalla FI e dall'SmPC", "found_in": "Passaggi", "no_quote": "Nessuna indicazione"},
-  "en": {"quotes": "Quotes from the FI and the SmPC", "found_in": "Found in", "no_quote": "Not mentioned"}
+  "de": {
+    "title": "SmPC und Fachinformation im Vergleich",
+    "key_points": "Das Wichtigste",
+    "quotes": "Zitate aus FI und SmPC",
+    "found_in": "Fundstellen",
+    "no_quote": "Keine Angabe",
+    "footer": "Quellen: EMA (SmPC), Swissmedic / AIPS, Refdata (Fachinformation). Kein Medizinprodukt, nicht für klinische Entscheidungen. Massgebend sind die offiziellen Texte."
+  },
+  "fr": {
+    "title": "Comparaison du SmPC et de l'information professionnelle",
+    "key_points": "L'essentiel",
+    "quotes": "Citations de la FI et du SmPC",
+    "found_in": "Passages",
+    "no_quote": "Aucune mention",
+    "footer": "Sources : EMA (SmPC), Swissmedic / AIPS, Refdata (information professionnelle). N'est pas un dispositif médical, ne pas utiliser pour des décisions cliniques. Seuls les textes officiels font foi."
+  },
+  "it": {
+    "title": "Confronto tra SmPC e informazione professionale",
+    "key_points": "In sintesi",
+    "quotes": "Citazioni dalla FI e dall'SmPC",
+    "found_in": "Passaggi",
+    "no_quote": "Nessuna indicazione",
+    "footer": "Fonti: EMA (SmPC), Swissmedic / AIPS, Refdata (informazione professionale). Non è un dispositivo medico, da non utilizzare per decisioni cliniche. Fanno fede i testi ufficiali."
+  },
+  "en": {
+    "title": "SmPC and Swiss prescribing information compared",
+    "key_points": "Key differences",
+    "quotes": "Quotes from the FI and the SmPC",
+    "found_in": "Found in",
+    "no_quote": "Not mentioned",
+    "footer": "Sources: EMA (SmPC), Swissmedic / AIPS, Refdata (prescribing information). Not a medical device, not for clinical decisions. Only the official texts are binding."
+  }
 }

@@ -122,7 +122,7 @@
       "fi_quote": "",
       "fi_location": "",
       "correct": true,
-      "gold_relevance": "medium",
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": "Rated by Nikolaus: Difference may not be relevant for training purposes, because treatment with systemic anticancer medicinal products is usually initiated and maintained by a physician experienced in the use of anticancer medicinal products, i.e. oncologists."
     },
@@ -202,7 +202,7 @@
       "fi_quote": "",
       "fi_location": "Dosierung/Anwendung (Art der Anwendung)",
       "correct": true,
-      "gold_relevance": "medium",
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": "Rated by Nikolaus: Difference is real, but 'sollten' in Swiss FI pretty much means 'must' - it's already a very stringent recommendation and is usually followed by users. I don't expect practical implication on training assets."
     },
@@ -249,8 +249,8 @@
       "smpc_quote": "If haemolytic anaemia is confirmed, Alecensa should be resumed at a reduced dose upon resolution",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -282,7 +282,7 @@
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
       "correct": true,
-      "gold_relevance": "medium",
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -297,7 +297,7 @@
       "smpc_quote": "Male patients with female partners of childbearing potential must use highly effective contraceptive methods during treatment and for at least 3 months following the last dose of Alecensa",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": false,
+      "correct": true,
       "gold_relevance": "low",
       "duplicate_of": null,
       "comment": "Rated by Nikolaus: While the different wording is real, it's practical implications are the same: Couples, where the male partner is the patient, also must use highly effective contraceptive measures (not only in case the female is the patient)."
@@ -362,7 +362,7 @@
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
       "correct": true,
-      "gold_relevance": "medium",
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },

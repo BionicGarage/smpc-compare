@@ -89,6 +89,10 @@ Do not report these at all, not even as `low`.
 # Output
 
 - Write `summary_de`, `description_de` and `relevance_reason_de` in German.
+- Describe every difference from the perspective of the FI, because existing
+  material must be adapted to it. Say first what the FI states, then how the
+  SmPC differs, for example "Die FI empfiehlt ..., während die SmPC ...". If
+  the FI does not mention something, say that first.
 - Use the topic field for a short label, such as "Hilfsstoffe" or "Leberfunktion".
 
 # Rules for quotes

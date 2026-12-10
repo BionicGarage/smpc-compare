@@ -76,6 +76,8 @@ advise a patient differently because of this difference?
     about it. The absence of data is not additional data.
   - The wording differs, but both texts lead to the same clinical outcome, for
     example contraception by the patient versus by the partner.
+  - One text words the same action more strictly, for example "must" versus
+    "should".
   - Only one text states a requirement that Swiss practice meets anyway, for
     example that an experienced physician starts an oncology treatment.
 

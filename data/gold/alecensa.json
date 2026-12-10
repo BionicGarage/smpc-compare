@@ -266,9 +266,9 @@
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
       "correct": true,
-      "gold_relevance": "high",
+      "gold_relevance": "low",
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-10: Nikolaus changed this from high to low. The stricter wording alone (muss versus should) does not change the action; the option of permanent discontinuation is finding 4.4-03."
     },
     {
       "id": "4.4-05",

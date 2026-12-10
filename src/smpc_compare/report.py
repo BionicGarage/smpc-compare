@@ -33,7 +33,6 @@ def render_card(group: dict, labels: dict) -> str:
     level = group["relevance"]
     quotes = "".join(render_quotes(finding, labels) for finding in group["findings"])
     return f"""<article class="{level}">
-<span class="badge">{level.upper()}</span>
 <h3>{escape(group["topic"])}</h3>
 <p>{escape(group["summary"])}</p>
 <p class="loc">{labels["found_in"]}: {escape(find_places(group["findings"]))}</p>
@@ -60,7 +59,7 @@ def render_section(rubric: str, groups: list, labels: dict) -> str:
                 html += render_card(group, labels)
     low_groups = [group for group in groups if group["relevance"] == "low"]
     if low_groups:
-        html += f'<div class="low"><h4>Low</h4>{render_low_list(low_groups)}</div>'
+        html += f'<div class="low">{render_low_list(low_groups)}</div>'
     return html + "</section>"
 
 
@@ -68,11 +67,13 @@ def render_header(product: str, versions: dict, groups: list, labels: dict) -> s
     """Return the title, the compared versions, the counts and the key differences."""
     numbers = ""
     for level, count in count_relevance(groups).items():
-        numbers += f'<div class="{level[0]}"><b>{count}</b>{level.capitalize()}</div>'
+        # The color shows the level; aria-label names it for screen readers.
+        numbers += f'<div class="{level[0]}" aria-label="{level}"><b>{count}</b></div>'
     topics = [escape(group["topic"]) for group in groups if group["relevance"] == "high"]
     key_points = "".join(f"<li>{topic}</li>" for topic in topics)
     return f"""<h1>{escape(product)}: {labels["title"]}</h1>
 <p class="sub">FI: {escape(versions["fi"])}<br>SmPC: {escape(versions["smpc"])}</p>
+<p class="legend">{labels["relevance"]}</p>
 <div class="counts">{numbers}</div>
 <div class="top"><h2>{labels["key_points"]}</h2><ol>{key_points}</ol></div>"""
 

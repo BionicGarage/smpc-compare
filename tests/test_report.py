@@ -11,7 +11,7 @@ from smpc_compare.report import (
 )
 
 LABELS = {"quotes": "Quotes", "found_in": "Found in", "no_quote": "Not mentioned",
-          "title": "Comparison", "key_points": "Key differences", "footer": "Sources"}
+          "title": "Comparison", "key_points": "Key differences", "relevance": "Relevance", "footer": "Sources"}
 GROUP = {
     "topic": "Dose",
     "summary": "The FI says <2 tablets.",
@@ -64,3 +64,11 @@ def test_page_shows_each_rubric_once():
     html = render_page("<h1>Title</h1>", [GROUP, LOW], "", LABELS, "en")
     assert html.startswith("<!DOCTYPE html>")
     assert html.count("<h2>Dosierung/Anwendung</h2>") == 1
+
+
+def test_levels_are_not_spelled_out():
+    page = render_page(render_header("A", {"fi": "", "smpc": ""}, [GROUP, LOW], LABELS),
+                       [GROUP, LOW], "", LABELS, "en")
+    assert ">High<" not in page
+    assert ">HIGH<" not in page
+    assert ">Low<" not in page

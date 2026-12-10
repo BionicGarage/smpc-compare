@@ -1,6 +1,7 @@
 {
   "de": {
     "title": "SmPC und Fachinformation im Vergleich",
+    "relevance": "Relevanz",
     "key_points": "Das Wichtigste",
     "quotes": "Zitate aus FI und SmPC",
     "found_in": "Fundstellen",
@@ -9,6 +10,7 @@
   },
   "fr": {
     "title": "Comparaison du SmPC et de l'information professionnelle",
+    "relevance": "Pertinence",
     "key_points": "L'essentiel",
     "quotes": "Citations de la FI et du SmPC",
     "found_in": "Passages",
@@ -17,6 +19,7 @@
   },
   "it": {
     "title": "Confronto tra SmPC e informazione professionale",
+    "relevance": "Rilevanza",
     "key_points": "In sintesi",
     "quotes": "Citazioni dalla FI e dall'SmPC",
     "found_in": "Passaggi",
@@ -25,6 +28,7 @@
   },
   "en": {
     "title": "SmPC and Swiss prescribing information compared",
+    "relevance": "Relevance",
     "key_points": "Key differences",
     "quotes": "Quotes from the FI and the SmPC",
     "found_in": "Found in",

@@ -20,7 +20,7 @@ The first line of the message names the report language. For each group:
 - `topic`: a short label in the report language.
 - `summary`: in the report language, what differs. Combine all statements and
   data of the group without repeating any of them. Use only what the findings
-  say. Write from the perspective of the FI: say first what the FI states,
+  say, and do not guess why the texts differ. Write from the perspective of the FI: say first what the FI states,
   then how the SmPC differs. If the FI does not mention something, say that
   first. Keep "SmPC" and "FI" as names, and use Swiss spelling.
 - `finding_ids`: the ids of all findings in the group.

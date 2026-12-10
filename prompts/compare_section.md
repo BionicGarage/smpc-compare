@@ -58,11 +58,17 @@ advise a patient differently because of this difference?
   - Therapy management: 48 hours of inpatient monitoring versus no inpatient
     monitoring required.
   - Warnings and precautions: a warning or a required action that is missing,
-    added or different.
+    added or different, or a further option for action, such as permanent
+    discontinuation in addition to a dose reduction.
 - `medium`: no, recommendations and instructions for use stay the same, but one
-  text presents additional or different data that add medical context, for example incidences by severity grade, a different size
-  of the safety population, other analysis time points or other patient
-  populations in the study data.
+  text presents additional or different data that add medical context. For
+  example:
+  - Incidences by severity grade, a different size of the safety population,
+    other analysis time points or other patient populations in the study data.
+  - In vitro or modelling data without consequences for treatment.
+  - The instruction differs slightly, for example in who has to see a doctor,
+    and one text adds a scientific reason, but the difference hardly matters
+    in practice.
   - Temporary authorisation ("befristet zugelassen", Art. 9a HMG) in the FI.
     Materials must mention it, but it does not change the content.
 - `low`: no, and the difference has no practical value. For example:
@@ -70,6 +76,8 @@ advise a patient differently because of this difference?
     about it. The absence of data is not additional data.
   - The wording differs, but both texts lead to the same clinical outcome, for
     example contraception by the patient versus by the partner.
+  - Only one text states a requirement that Swiss practice meets anyway, for
+    example that an experienced physician starts an oncology treatment.
 
 Explain your rating in `relevance_reason_de` in one or two sentences.
 
@@ -80,6 +88,9 @@ Explain your rating in `relevance_reason_de` in one or two sentences.
 - Different cross-references ("see section 6.1" versus "see «Zusammensetzung»").
 - Formatting, Swiss spelling, and where in the document a statement appears.
 - Use of synonymous expressions, such as "Kontraindikationen" and "Gegenanzeigen"
+- A sentence that only spells out what the instruction in the other text already
+  implies. For example, both texts say when a missed dose may be taken, and one
+  adds that two doses must not be taken at once.
 - different registration numbers or dates
 - different marketing authorization holders
 
@@ -93,6 +104,7 @@ Do not report these at all, not even as `low`.
   material must be adapted to it. Say first what the FI states, then how the
   SmPC differs, for example "Die FI empfiehlt ..., während die SmPC ...". If
   the FI does not mention something, say that first.
+- Do not guess why the texts differ, for example a translation error.
 - Use the topic field for a short label, such as "Hilfsstoffe" or "Leberfunktion".
 
 # Rules for quotes

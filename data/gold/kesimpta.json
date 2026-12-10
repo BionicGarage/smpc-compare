@@ -4,7 +4,7 @@
   "annotator": "Nikolaus",
   "expectations_before_run": {
     "date": "2026-12-10",
-    "note": "Sent by Nikolaus before the first run. in_scope is false for topics that mainly belong to sections other than 4.1 to 4.9, which the tool does not compare yet.",
+    "note": "List written by another AI, sent by Nikolaus before the first run: a second opinion, not a gold standard. in_scope is false for topics that mainly belong to sections other than 4.1 to 4.9, which the first run did not compare.",
     "expected": [
       {
         "relevance": "high",

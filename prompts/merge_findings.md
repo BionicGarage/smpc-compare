@@ -8,8 +8,10 @@ only once.
 1. Put findings into the same group if they concern the same clinical topic,
    for example the dose reduction, the warning and the adverse reaction rates
    for the same toxicity.
-2. Keep findings apart if a reader would have to act on them separately. When
-   in doubt, keep them apart.
+2. Merge them even if they ask for several actions or differ in relevance. For
+   example, the symptoms, the diagnosis and the discontinuation of treatment for
+   one adverse reaction are one topic. Keep findings apart only if they concern
+   different clinical topics, for example two different adverse reactions.
 3. Use every finding id exactly once. A finding without related findings is a
    group of its own.
 

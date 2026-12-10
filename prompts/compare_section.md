@@ -57,6 +57,8 @@ advise a patient differently because of this difference?
     to drug classes 1, 2 and 3", or a different patient population.
   - Therapy management: 48 hours of inpatient monitoring versus no inpatient
     monitoring required.
+  - Monitoring: required for all patients versus only in some cases, for example
+    "as clinically indicated".
   - Warnings and precautions: a warning or a required action that is missing,
     added or different, or a further option for action, such as permanent
     discontinuation in addition to a dose reduction.

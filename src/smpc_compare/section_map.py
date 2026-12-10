@@ -21,7 +21,7 @@ SECTION_MAP: dict[str, str] = {
 def load_section_map(path: Path) -> dict[str, list[str]]:
     """Read the mapping JSON file and return {EMA section: list of FI rubrics}.
 
-    Example result: {"4.3": ["Kontraindikationen"], "6.2": [], ...}
+    Example result: {"4.3": ["Kontraindikationen"], "9": [], ...}
     """
     with open(path, encoding="utf-8") as file:
         data = json.load(file)

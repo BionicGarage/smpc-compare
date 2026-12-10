@@ -32,7 +32,8 @@ MAP_JSON = Path("data/section_map.json")
 def test_load_section_map_returns_rubric_lists():
     section_map = load_section_map(MAP_JSON)
     assert section_map["4.3"] == ["Kontraindikationen"]
-    assert section_map["6.2"] == []  # no Swiss equivalent
+    assert section_map["6.2"] == ["Sonstige Hinweise"]
+    assert section_map["9"] == []  # no Swiss equivalent
     assert len(section_map) == 25
 
 

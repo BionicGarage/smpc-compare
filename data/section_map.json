@@ -223,10 +223,14 @@
       "ema_section": "6.2",
       "ema_heading": "Incompatibilities",
       "topic_de": "Inkompatibilitäten",
-      "fi_rubrics": [],
-      "fi_subrubrics": [],
-      "mapping_type": "none",
-      "notes": "No separate FI rubric."
+      "fi_rubrics": [
+        "Sonstige Hinweise"
+      ],
+      "fi_subrubrics": [
+        "Inkompatibilitäten"
+      ],
+      "mapping_type": "1:n/n:1",
+      "notes": "Not in every FI (missing for Alecensa)."
     },
     {
       "ema_section": "6.3",
@@ -269,10 +273,15 @@
       "ema_section": "6.6",
       "ema_heading": "Special precautions for disposal",
       "topic_de": "Besondere Vorsichtsmassnahmen für die Beseitigung",
-      "fi_rubrics": [],
-      "fi_subrubrics": [],
-      "mapping_type": "none",
-      "notes": "No clear separate FI rubric."
+      "fi_rubrics": [
+        "Sonstige Hinweise"
+      ],
+      "fi_subrubrics": [
+        "Hinweise für die Handhabung",
+        "Entsorgung"
+      ],
+      "mapping_type": "1:n/n:1",
+      "notes": "Not in every FI (missing for Alecensa)."
     },
     {
       "ema_section": "7",

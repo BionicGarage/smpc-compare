@@ -41,7 +41,8 @@ def ask_claude(client, prompt_file: str, schema_file: str, content) -> dict:
 
     response = client.beta.messages.create(
         model=MODEL,
-        max_tokens=16000,
+        max_tokens=32000,
+        timeout=1200,  # seconds; long answers need an explicit time limit
         system=system_prompt,
         messages=[{"role": "user", "content": content}],
         output_config={"effort": "high", "format": {"type": "json_schema", "schema": schema}},

@@ -25,8 +25,11 @@ def load_findings(results_dir: Path, product: str, section_map: dict) -> list:
     """Return the findings of the newest result of each section."""
     findings = []
     for section in SECTIONS:
-        newest = sorted(results_dir.glob(f"{product}_{section}_*.json"))[-1]
-        result = json.loads(newest.read_text(encoding="utf-8"))
+        files = sorted(results_dir.glob(f"{product}_{section}_*.json"))
+        if not files:
+            print(f"No result for section {section}, it is missing in the report.")
+            continue
+        result = json.loads(files[-1].read_text(encoding="utf-8"))
         for number, finding in enumerate(result["differences"], start=1):
             finding["id"] = f"{section}-{number:02d}"
             finding["section"] = section

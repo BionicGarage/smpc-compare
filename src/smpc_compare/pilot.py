@@ -1,6 +1,7 @@
 """Compare the SmPC sections of one product with their Swiss FI rubrics, one by one.
 
-Usage:  python -m smpc_compare.pilot [product]
+Usage:  python -m smpc_compare.pilot [product] [sections]
+Example: python -m smpc_compare.pilot kesimpta 5.1 5.2
 Needs SMPC_API_KEY in .env. Run `python -m smpc_compare.cli [product]` first.
 """
 
@@ -19,8 +20,11 @@ from smpc_compare.section_map import load_section_map
 INTERIM = Path("data/interim")
 RESULTS = Path("results")
 SECTION_MAP_FILE = Path("data/section_map.json")
-# Start with the clinical sections, which matter most in practice.
-SECTIONS = ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9"]
+# In the order of the Swiss FI. Sections 1 and 7 to 10 only contain names, numbers
+# and dates, which the prompt does not count as relevant differences.
+SECTIONS = ["2", "6.1", "3"]
+SECTIONS += ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9"]
+SECTIONS += ["5.1", "5.2", "5.3", "6.2", "6.3", "6.4", "6.6", "6.5"]
 
 
 def quote_found(quote: str, text: str) -> bool:
@@ -87,7 +91,7 @@ def main() -> None:
     print(f"Product: {product}, model: {MODEL}")
 
     total_cost = 0
-    for section in SECTIONS:
+    for section in sys.argv[2:] or SECTIONS:
         rubrics = section_map[section]
         rubric = ", ".join(rubrics)
         cost = run_section(client, product, smpc_text, fi_text, section, rubric)

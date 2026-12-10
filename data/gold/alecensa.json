@@ -650,9 +650,9 @@
       "fi_quote": "",
       "fi_location": "Unerwünschte Wirkungen",
       "correct": true,
-      "gold_relevance": "low",
+      "gold_relevance": "medium",
       "duplicate_of": null,
-      "comment": "Rated by Nikolaus: Difference would have low impact on product training - potential kidney injury remains the same. It could very well be a translation error. However, I consider 'hyperuricaemia' and 'increased blood uric acis' as redundant, and the Canadian SmPC explicitly mentions 'Blood urea increased (1.6%)' in a pooled safety analysis - therefore it remains possible that the Swiss FI wording is correct and intentional, based on company internal data (e.g. the CRS)."
+      "comment": "Rated by Nikolaus: Difference would have low impact on product training - potential kidney injury remains the same. It could very well be a translation error. However, I consider 'hyperuricaemia' and 'increased blood uric acis' as redundant, and the Canadian SmPC explicitly mentions 'Blood urea increased (1.6%)' in a pooled safety analysis - therefore it remains possible that the Swiss FI wording is correct and intentional, based on company internal data (e.g. the CRS). 2026-12-10: Nikolaus changed this from low to medium (additional data without changed recommendations)."
     },
     {
       "id": "4.8-05",
@@ -730,9 +730,9 @@
       "fi_quote": "",
       "fi_location": "Unerwünschte Wirkungen",
       "correct": true,
-      "gold_relevance": "low",
+      "gold_relevance": "medium",
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-10: Nikolaus changed this from low to medium (additional data without changed recommendations)."
     },
     {
       "id": "4.9-01",

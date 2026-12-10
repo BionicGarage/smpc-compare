@@ -78,3 +78,8 @@ def test_remove_fi_footer_drops_footer_with_any_date():
 def test_remove_fi_footer_keeps_section_heading():
     text = "Stand der Information\nMai 2026."
     assert remove_fi_footer(text) == text
+
+
+def test_fi_page_number_is_removed():
+    text = "Stand der Information\n15/16\nMärz 2026\nStand der Information: 03.2026\n16/16"
+    assert remove_fi_footer(text) == "Stand der Information\nMärz 2026"

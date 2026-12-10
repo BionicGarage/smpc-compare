@@ -1,11 +1,12 @@
-"""Compare the Alecensa SmPC sections with their Swiss FI rubrics, one by one.
+"""Compare the SmPC sections of one product with their Swiss FI rubrics, one by one.
 
-Usage:  python -m smpc_compare.pilot
-Needs SMPC_API_KEY in .env. Run `python -m smpc_compare.cli` first.
+Usage:  python -m smpc_compare.pilot [product]
+Needs SMPC_API_KEY in .env. Run `python -m smpc_compare.cli [product]` first.
 """
 
 import json
 import os
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -18,7 +19,7 @@ from smpc_compare.section_map import load_section_map
 INTERIM = Path("data/interim")
 RESULTS = Path("results")
 SECTION_MAP_FILE = Path("data/section_map.json")
-# Start with the clinical sections, which matter most for training materials.
+# Start with the clinical sections, which matter most in practice.
 SECTIONS = ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9"]
 
 
@@ -52,13 +53,15 @@ def estimate_cost(usage: dict) -> float:
     ) / 1_000_000
 
 
-def run_section(client, smpc_text: str, fi_text: str, section: str, rubric: str) -> float:
+def run_section(
+    client, product: str, smpc_text: str, fi_text: str, section: str, rubric: str
+) -> float:
     """Compare one section, save the result, print it and return its cost."""
     result = compare_section(client, smpc_text, fi_text, section, rubric)
 
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
     rubric_name = rubric.replace("/", "-")
-    out_path = RESULTS / f"alecensa_{section}_{rubric_name}_{stamp}.json"
+    out_path = RESULTS / f"{product}_{section}_{rubric_name}_{stamp}.json"
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"\n=== {section} ↔ {rubric} ===")
@@ -75,18 +78,19 @@ def run_section(client, smpc_text: str, fi_text: str, section: str, rubric: str)
 
 
 def main() -> None:
+    product = sys.argv[1] if len(sys.argv) > 1 else "alecensa"
     load_dotenv()
     client = anthropic.Anthropic(api_key=os.getenv("SMPC_API_KEY"))
-    smpc_text = (INTERIM / "alecensa_smpc_en.txt").read_text(encoding="utf-8")
-    fi_text = (INTERIM / "alecensa_fi_de.txt").read_text(encoding="utf-8")
+    smpc_text = (INTERIM / f"{product}_smpc_en.txt").read_text(encoding="utf-8")
+    fi_text = (INTERIM / f"{product}_fi_de.txt").read_text(encoding="utf-8")
     section_map = load_section_map(SECTION_MAP_FILE)
-    print(f"Model: {MODEL}")
+    print(f"Product: {product}, model: {MODEL}")
 
     total_cost = 0
     for section in SECTIONS:
         rubrics = section_map[section]
         rubric = ", ".join(rubrics)
-        cost = run_section(client, smpc_text, fi_text, section, rubric)
+        cost = run_section(client, product, smpc_text, fi_text, section, rubric)
         total_cost += cost
     print(f"\nTotal cost: about ${total_cost:.2f}")
 

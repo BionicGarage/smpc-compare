@@ -1,5 +1,6 @@
 """Stage 1: extract plain text from a PDF file."""
 
+import re
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -47,12 +48,16 @@ def remove_page_numbers(text: str) -> str:
 
 
 def remove_fi_footer(text: str) -> str:
-    """Remove the page footer "Stand der Information: MM.YYYY" of a Swiss FI.
+    """Remove the page footer of a Swiss FI.
+
+    The footer is "Stand der Information: MM.YYYY" and a page number like "15/16".
 
     The real section heading "Stand der Information" (without colon) is kept.
     """
     kept_lines = []
     for line in text.splitlines():
-        if not line.strip().startswith("Stand der Information:"):
+        is_date = line.strip().startswith("Stand der Information:")
+        is_page_number = re.fullmatch(r"\d+/\d+", line.strip())
+        if not is_date and not is_page_number:
             kept_lines.append(line)
     return "\n".join(kept_lines)

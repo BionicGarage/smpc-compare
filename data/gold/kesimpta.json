@@ -1,0 +1,109 @@
+{
+  "product": "Kesimpta (ofatumumab)",
+  "sources": "SmPC: EMA EPAR product information (Source: EMA). FI: Swissmedic / AIPS (Refdata). See data/sources.json.",
+  "annotator": "Nikolaus",
+  "expectations_before_run": {
+    "date": "2026-12-10",
+    "note": "Sent by Nikolaus before the first run. in_scope is false for topics that mainly belong to sections other than 4.1 to 4.9, which the tool does not compare yet.",
+    "expected": [
+      {
+        "relevance": "high",
+        "topic": "Schwangerschaft als formelle Kontraindikation",
+        "consequence_de": "Restriktiverer Therapiebeginn in der Schweiz",
+        "in_scope": true
+      },
+      {
+        "relevance": "high",
+        "topic": "Immunsuppressive Vorbehandlung bzw. bestehende Immunsuppression",
+        "consequence_de": "Schweizer FI enthält ein weitergehendes Behandlungsverbot",
+        "in_scope": true
+      },
+      {
+        "relevance": "high",
+        "topic": "PML",
+        "consequence_de": "Zusätzliche Diagnostik und expliziter dauerhafter Therapieabbruch bei bestätigter PML",
+        "in_scope": true
+      },
+      {
+        "relevance": "high",
+        "topic": "HBV-Reaktivierung",
+        "consequence_de": "Explizite Therapiepause in der Schweizer FI",
+        "in_scope": true
+      },
+      {
+        "relevance": "high",
+        "topic": "Schwerwiegende mukokutane und schwere Hautreaktionen",
+        "consequence_de": "Zusätzliche Empfehlungen zum Therapieabbruch",
+        "in_scope": true
+      },
+      {
+        "relevance": "high",
+        "topic": "Stillzeit",
+        "consequence_de": "Unterschiedliche Konkretheit der Anwendungsempfehlung",
+        "in_scope": true
+      },
+      {
+        "relevance": "medium",
+        "topic": "Malignome",
+        "consequence_de": "Zusätzliche Patientenselektion und Tumorüberwachung",
+        "in_scope": true
+      },
+      {
+        "relevance": "medium",
+        "topic": "Schwangerschaftsdaten",
+        "consequence_de": "Deutlich umfangreicherer Datenbestand in der Schweiz",
+        "in_scope": true
+      },
+      {
+        "relevance": "medium",
+        "topic": "Stillzeitdaten",
+        "consequence_de": "Zusätzliche Beobachtungsdaten in der Schweiz",
+        "in_scope": true
+      },
+      {
+        "relevance": "medium",
+        "topic": "Infektionsrisiko",
+        "consequence_de": "Zusätzliche Empfehlungen zur Nachbeurteilung",
+        "in_scope": true
+      },
+      {
+        "relevance": "medium",
+        "topic": "Nebenwirkungsprofil",
+        "consequence_de": "Unterschiede bei Kopfschmerzen, IgM, Übelkeit/Erbrechen und Leberenzymen",
+        "in_scope": true
+      },
+      {
+        "relevance": "medium",
+        "topic": "B-Zell-Depletion",
+        "consequence_de": "Zusätzliche pharmakodynamische Daten",
+        "in_scope": false
+      },
+      {
+        "relevance": "medium",
+        "topic": "Klinische Wirksamkeitsdaten",
+        "consequence_de": "Unterschiedliche dargestellte sekundäre Endpunkte",
+        "in_scope": false
+      },
+      {
+        "relevance": "medium",
+        "topic": "Aktive Infektionen",
+        "consequence_de": "Unterschiedliche formelle Definition der Kontraindikation, aber ähnliche praktische Empfehlung",
+        "in_scope": true
+      },
+      {
+        "relevance": "medium",
+        "topic": "Pharmakokinetik",
+        "consequence_de": "Zusätzliche Populationsdaten in der Schweiz",
+        "in_scope": false
+      },
+      {
+        "relevance": "low",
+        "topic": "Darreichungsformen, Hilfsstoffe, Natrium, Rückverfolgbarkeit und redaktionelle Angaben",
+        "consequence_de": "Keine wesentliche Änderung der Anwendung",
+        "in_scope": false
+      }
+    ]
+  },
+  "findings": [],
+  "missed": []
+}

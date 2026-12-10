@@ -13,5 +13,20 @@
       "url": "https://www.swissmedicinfo-pro.ch/",
       "retrieved": "2026-12-05"
     }
+  },
+  "kesimpta": {
+    "smpc_en": {
+      "file": "data/raw/kesimpta-epar-product-information_en.pdf",
+      "source": "European Medicines Agency (EMA), EPAR product information",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/kesimpta",
+      "last_updated": "2026-11-10",
+      "retrieved": "2026-12-10"
+    },
+    "fi_de": {
+      "file": "data/raw/kesimpta-swissmedic-professional-information_de.pdf",
+      "source": "Swissmedic / AIPS (Refdata), Fachinformation",
+      "url": "https://www.swissmedicinfo-pro.ch/",
+      "retrieved": "2026-12-10"
+    }
   }
 }

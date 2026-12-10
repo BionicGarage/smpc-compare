@@ -105,5 +105,12 @@
     ]
   },
   "findings": [],
-  "missed": []
+  "missed": [],
+  "checked_not_relevant": [
+    {
+      "section": "4.1",
+      "topic": "Active disease",
+      "comment": "2026-12-10, Nikolaus: the SmPC adds 'defined by clinical or imaging features', the FI only says 'aktiv'. No relevant difference."
+    }
+  ]
 }

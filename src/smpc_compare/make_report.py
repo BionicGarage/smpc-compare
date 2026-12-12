@@ -44,7 +44,7 @@ def find_versions(product: str) -> dict:
     fi_text = (INTERIM / f"{product}_fi_de.txt").read_text(encoding="utf-8")
     sources = json.loads(Path("data/sources.json").read_text(encoding="utf-8"))
     fi_version = find_fi_version(fi_text) or f"Stand der Information {find_fi_status(fi_text)}"
-    return {"fi": fi_version, "smpc": f"EMA, {sourcesPRODUCT['smpc_en']['last_updated']}"}
+    return {"fi": fi_version, "smpc": f"EMA, {sources[product]['smpc_en']['last_updated']}"}
 
 
 def main() -> None:
@@ -54,10 +54,11 @@ def main() -> None:
     labels = json.loads((TEMPLATES / "labels.json").read_text(encoding="utf-8"))[language]
     css = (TEMPLATES / "report.css").read_text(encoding="utf-8")
     findings = load_findings(RESULTS, product, load_section_map(SECTION_MAP_FILE))
+    versions = find_versions(product)  # before the paid API call, so errors cost nothing
     client = anthropic.Anthropic(api_key=os.getenv("SMPC_API_KEY"))
     merged = merge_findings(client, findings, language)
     groups = merged["groups"]
-    header = render_header(product.capitalize(), find_versions(product), groups, labels)
+    header = render_header(product.capitalize(), versions, groups, labels)
     out_path = RESULTS / f"report_{product}_{language}.html"
     out_path.write_text(render_page(header, groups, css, labels, language), encoding="utf-8")
     print(f"{len(findings)} findings -> {len(groups)} topics")

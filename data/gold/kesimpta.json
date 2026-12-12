@@ -1,7 +1,7 @@
 {
   "product": "Kesimpta (ofatumumab)",
   "sources": "SmPC: EMA EPAR product information (Source: EMA). FI: Swissmedic / AIPS (Refdata). See data/sources.json.",
-  "annotator": "Nikolaus",
+  "annotator": "Nikolaus (findings rated 2026-12-12)",
   "expectations_before_run": {
     "date": "2026-12-10",
     "note": "List written by another AI, sent by Nikolaus before the first run: a second opinion, not a gold standard. in_scope is false for topics that mainly belong to sections other than 4.1 to 4.9, which the first run did not compare.",
@@ -114,10 +114,10 @@
       "description_de": "Die FI beschreibt ausschliesslich Kesimpta 20 mg Injektionslösung im Fertigpen (SensoReady-Pen); eine Fertigspritze wird in der FI nirgends erwähnt, auch nicht unter «Packungen». Die SmPC beschreibt zusätzlich die Darreichungsform Fertigspritze mit 20 mg Ofatumumab in 0,4 ml.",
       "smpc_quote": "Each pre-filled syringe contains 20 mg ofatumumab in 0.4 ml solution (50 mg/ml).",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-12, Nikolaus: directly affects the recommendations for use."
     },
     {
       "id": "2-02",
@@ -129,8 +129,8 @@
       "smpc_quote": "This medicinal product contains less than 1 mmol sodium (23 mg) per dose, that is to say essentially ‘sodium-free’.",
       "fi_quote": "",
       "fi_location": "Zusammensetzung",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -144,8 +144,8 @@
       "smpc_quote": "This medicinal product contains less than 1 mmol sodium (23 mg) per dose, that is to say essentially ‘sodium-free’.",
       "fi_quote": "",
       "fi_location": "Zusammensetzung",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": "2-02",
       "comment": ""
     },
@@ -158,8 +158,8 @@
       "description_de": "Die FI führt Polysorbat 80 nur in der Hilfsstoffliste auf. Sie nennt weder die Menge pro Dosis noch einen Hinweis auf mögliche allergische Reaktionen durch Polysorbate, auch nicht an anderer Stelle. Die SmPC gibt 0.08 mg Polysorbat 80 pro Dosis an und weist darauf hin, dass Polysorbate allergische Reaktionen verursachen können.",
       "smpc_quote": "This medicinal product contains 0.08 mg of polysorbate 80 per dose. Polysorbates may cause allergic reactions.",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": "4.4-17",
       "comment": ""
     },
@@ -173,8 +173,8 @@
       "smpc_quote": "Solution for injection (injection)",
       "fi_quote": "",
       "fi_location": "Darreichungsform und Wirkstoffmenge pro Einheit",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": "2-01",
       "comment": ""
     },
@@ -188,10 +188,10 @@
       "smpc_quote": "colourless to slightly brownish-yellow",
       "fi_quote": "",
       "fi_location": "Hinweise für die Handhabung",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-12, Nikolaus: information is left out that would have to be changed in materials based on the EMA SmPC."
     },
     {
       "id": "4.2-01",
@@ -203,8 +203,8 @@
       "smpc_quote": "Treatment should be initiated by a physician experienced in the management of neurological conditions.",
       "fi_quote": "",
       "fi_location": "Dosierung/Anwendung",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -218,8 +218,8 @@
       "smpc_quote": "Treatment with ofatumumab should be avoided during pregnancy unless the potential benefit to the mother outweighs the potential risk to the foetus.",
       "fi_quote": "",
       "fi_location": "Kontraindikationen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -233,8 +233,8 @@
       "smpc_quote": "Severe active infection until resolution (see section 4.4).",
       "fi_quote": "",
       "fi_location": "Kontraindikationen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -248,8 +248,8 @@
       "smpc_quote": "Known active malignancy.",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -263,8 +263,8 @@
       "smpc_quote": "It is not recommended to use other immunosuppressants concomitantly with ofatumumab except corticosteroids for symptomatic treatment of relapses.",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -278,10 +278,10 @@
       "smpc_quote": "Patients with active hepatitis B disease should not be treated with ofatumumab.",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-12, Nikolaus: the 'should not' in the SmPC is strict too, so in practice both labels advise against treatment with active hepatitis B."
     },
     {
       "id": "4.4-01",
@@ -293,8 +293,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -308,8 +308,8 @@
       "smpc_quote": "were predominantly (99.8%) mild to moderate in severity",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -323,8 +323,8 @@
       "smpc_quote": "there were also serious cases where patients were able to continue ofatumumab treatment without further incidents",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -338,8 +338,8 @@
       "smpc_quote": "Only limited benefit of premedication with steroids was seen in RMS clinical studies.",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -353,8 +353,8 @@
       "smpc_quote": "Administration should be delayed in patients with an active infection until the infection is resolved.",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": "4.3-02",
       "comment": ""
     },
@@ -368,8 +368,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -383,10 +383,10 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-12, Nikolaus: additional data, but no different recommendations for use."
     },
     {
       "id": "4.4-08",
@@ -398,8 +398,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -413,8 +413,8 @@
       "smpc_quote": "physicians should be vigilant for medical history of PML and for any clinical symptoms or MRI findings that may be suggestive of PML",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -428,8 +428,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -443,8 +443,8 @@
       "smpc_quote": "If PML is suspected, treatment with ofatumumab should be suspended until PML has been excluded.",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -458,8 +458,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -473,8 +473,8 @@
       "smpc_quote": "Patients with active hepatitis B disease should not be treated with ofatumumab.",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": "4.3-05",
       "comment": ""
     },
@@ -488,10 +488,10 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-12, Nikolaus: different wording. Combined, the SmPC statements on delaying administration during active infection and on managing HBV reactivation according to local standards can also be read as pausing Kesimpta in case of reactivation."
     },
     {
       "id": "4.4-15",
@@ -503,8 +503,8 @@
       "smpc_quote": "It is not recommended to use other immunosuppressants concomitantly with ofatumumab except corticosteroids for symptomatic treatment of relapses.",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": "4.3-04",
       "comment": ""
     },
@@ -518,8 +518,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -532,8 +532,8 @@
       "description_de": "Die FI nennt Polysorbat 80 nur als Hilfsstoff, ohne Mengenangabe und ohne Warnhinweis. Die SmPC gibt 0,08 mg Polysorbat 80 pro Dosis an und warnt vor möglichen allergischen Reaktionen.",
       "smpc_quote": "This medicinal product contains 0.08 mg of polysorbate 80 per dose. Polysorbates may cause allergic reactions.",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -547,8 +547,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -562,8 +562,8 @@
       "smpc_quote": "Known active malignancy.",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": "4.3-03",
       "comment": ""
     },
@@ -577,8 +577,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -592,8 +592,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -607,8 +607,8 @@
       "smpc_quote": "The risk of additive immune system effects should be considered when co-administering immunosuppressive therapies with ofatumumab.",
       "fi_quote": "",
       "fi_location": "Warnhinweise und Vorsichtsmassnahmen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": "4.3-04",
       "comment": ""
     },
@@ -622,8 +622,8 @@
       "smpc_quote": "When initiating ofatumumab after other immunosuppressive therapies with prolonged immune effects",
       "fi_quote": "",
       "fi_location": "Interaktionen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -637,8 +637,8 @@
       "smpc_quote": "the duration and mode of action of these medicinal products should be taken into account because of potential additive immunosuppressive effects",
       "fi_quote": "",
       "fi_location": "Interaktionen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -652,8 +652,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Interaktionen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": "4.4-16",
       "comment": ""
     },
@@ -667,8 +667,8 @@
       "smpc_quote": "Treatment with ofatumumab should be avoided during pregnancy unless the potential benefit to the mother outweighs the potential risk to the foetus.",
       "fi_quote": "",
       "fi_location": "Schwangerschaft, Stillzeit",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": "4.3-01",
       "comment": ""
     },
@@ -682,8 +682,8 @@
       "smpc_quote": "Data from approximately 400 prospective reports of pregnancies with known outcomes",
       "fi_quote": "",
       "fi_location": "Schwangerschaft, Stillzeit",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -697,8 +697,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Schwangerschaft, Stillzeit",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -711,8 +711,8 @@
       "description_de": "Die FI fordert nicht dazu auf, Schwangerschaften unter Therapie oder innerhalb von 2 Monaten nach der letzten Dosis an die Zulassungsinhaberin zu melden. Sie erwähnt das PRIM-Programm nur als Datenquelle. Die SmPC bittet Fachpersonen ausdrücklich, alle Schwangerschaftsfälle und Komplikationen für das PRIM-Programm an die Zulassungsinhaberin zu melden.",
       "smpc_quote": "healthcare professionals are encouraged to report all pregnancy cases and complications that happen during treatment or within 2 months after the last dose of ofatumumab to the marketing authorisation holder",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -726,8 +726,8 @@
       "smpc_quote": "Afterwards, ofatumumab could be used during breast-feeding if clinically needed.",
       "fi_quote": "",
       "fi_location": "Schwangerschaft, Stillzeit",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
       "comment": ""
     },
@@ -741,8 +741,8 @@
       "smpc_quote": "with Cavg and Cmax of less than 0.02 μg/ml in the breast milk of treated lactating women",
       "fi_quote": "",
       "fi_location": "Schwangerschaft, Stillzeit",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -756,8 +756,8 @@
       "smpc_quote": "Kesimpta has no or negligible influence on the ability to drive and use machines.",
       "fi_quote": "",
       "fi_location": "Wirkung auf die Fahrtüchtigkeit und auf das Bedienen von Maschinen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -771,10 +771,10 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Unerwünschte Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-12, Nikolaus: frequency differences of adverse reactions are high when they fall into a different frequency category, or when one label lists the reaction and the other does not mention it."
     },
     {
       "id": "4.8-02",
@@ -786,10 +786,10 @@
       "smpc_quote": "Common Blood immunoglobulin M decreased",
       "fi_quote": "",
       "fi_location": "Unerwünschte Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-12, Nikolaus: different frequency category (very common vs common)."
     },
     {
       "id": "4.8-03",
@@ -800,10 +800,10 @@
       "description_de": "Die FI erwähnt erhöhte Leberenzyme bzw. Transaminasen nirgends als unerwünschte Wirkung. Die SmPC listet «Hepatic enzymes increased» als häufige UAW (Gruppierung u.a. ALT/AST erhöht, Leberfunktionstest abnormal).",
       "smpc_quote": "Hepatic enzymes increased",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-12, Nikolaus: listed in one label, not mentioned in the other."
     },
     {
       "id": "4.8-04",
@@ -815,10 +815,10 @@
       "smpc_quote": "Nausea, vomiting",
       "fi_quote": "",
       "fi_location": "Unerwünschte Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-12, Nikolaus: different frequency category / listed in only one label."
     },
     {
       "id": "4.8-05",
@@ -829,8 +829,8 @@
       "description_de": "Die FI enthält keine Angaben dazu, wie viele Patienten die Studienbehandlung wegen einer schweren Infektion abbrachen oder unterbrachen. Die SmPC nennt 2 Abbrüche (0,2 %) und 11 temporäre Unterbrechungen (1,2 %).",
       "smpc_quote": "Two patients (0.2%) discontinued and 11 patients (1.2%) temporarily interrupted study treatment due to a serious infection.",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -844,8 +844,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Unerwünschte Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -859,8 +859,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Unerwünschte Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -874,8 +874,8 @@
       "smpc_quote": "0.2% (2 of 914) in ofatumumab-treated patients",
       "fi_quote": "",
       "fi_location": "Unerwünschte Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -889,8 +889,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Überdosierung",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -903,8 +903,8 @@
       "description_de": "Die FI erwähnt in der Rubrik «Überdosierung» weder die frühere Anwendung von Ofatumumab bei CLL in Dosen bis 2000 mg i.v. noch einen ausdrücklichen Hinweis, dass die s.c. Darreichung nicht für onkologische Indikationen verwendet werden darf. Die SmPC enthält beides. Die FI nennt die CLL-Behandlung mit höheren i.v.-Dosen nur im Zusammenhang mit PML.",
       "smpc_quote": "Ofatumumab administered via subcutaneous injection has not been assessed and is not approved for these indications, and must not be used for the treatment of oncology indications.",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -918,8 +918,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Eigenschaften/Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -932,8 +932,8 @@
       "description_de": "Die FI erwähnt nicht, dass die subkutane Gabe mit anschliessender Freisetzung aus dem Gewebe eine allmähliche Interaktion mit B-Zellen ermöglicht. Die SmPC beschreibt dies im Abschnitt zum Wirkmechanismus.",
       "smpc_quote": "A subcutaneous route of administration of ofatumumab and subsequent release/absorption from the tissue allows a gradual interaction with B cells.",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -947,8 +947,8 @@
       "smpc_quote": "Before initiation of the maintenance phase starting at week 4, total B-cell levels of <10 cells/µl were reached in 94% of patients, increasing to 98% of patients at week 12",
       "fi_quote": "",
       "fi_location": "Eigenschaften/Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -961,8 +961,8 @@
       "description_de": "Die FI nennt für die B-Zell-Repletion nur die mediane Zeit von 24,6 Wochen aus den Phase-III-Studien. Die SmPC ergänzt PK-B-Zell-Modellierungs- und Simulationsdaten mit einer vorhergesagten medianen Erholungszeit bis LLN von 23 Wochen.",
       "smpc_quote": "PK-B cell modelling and simulation for B-cell repletion corroborate this data, predicting median time to B-cell recovery to LLN of 23 weeks post treatment discontinuation.",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -976,8 +976,8 @@
       "smpc_quote": "0.2% (2 of 914)",
       "fi_quote": "",
       "fi_location": "Unerwünschte Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": "4.8-08",
       "comment": ""
     },
@@ -990,8 +990,8 @@
       "description_de": "Die FI führt NfL weder als sekundären Endpunkt noch mit Ergebnissen auf. Die SmPC nennt NfL im Serum als wichtigen sekundären Endpunkt. Sie berichtet eine signifikante Reduktion ab Monat 3 (7 % bzw. 11 %) und zeigt diese in Tabelle 3 und Abbildung 2.",
       "smpc_quote": "Ofatumumab compared to teriflunomide significantly reduced NfL concentrations from the first assessment at 3 months",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1005,8 +1005,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Eigenschaften/Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1020,8 +1020,8 @@
       "smpc_quote": "the rate of new or enlarging T2 lesions by 83.5%",
       "fi_quote": "",
       "fi_location": "Eigenschaften/Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1035,8 +1035,8 @@
       "smpc_quote": "93.9% (p<0.001)",
       "fi_quote": "",
       "fi_location": "Eigenschaften/Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1050,8 +1050,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Eigenschaften/Wirkungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1065,8 +1065,8 @@
       "smpc_quote": "ofatumumab has a prolonged release/absorption profile (Tmax of 4.3 days)",
       "fi_quote": "",
       "fi_location": "Pharmakokinetik",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1080,8 +1080,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Pharmakokinetik",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1095,8 +1095,8 @@
       "smpc_quote": "body weight was identified as a covariate of exposure (Cmax and AUC) to ofatumumab in RMS subjects. However, body weight did not affect safety and efficacy measures evaluated in the clinical studies; therefore, dose adjustment is not required.",
       "fi_quote": "",
       "fi_location": "Pharmakokinetik",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1125,8 +1125,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Präklinische Daten",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1140,8 +1140,8 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Präklinische Daten",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "medium",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1155,8 +1155,8 @@
       "smpc_quote": "3 years",
       "fi_quote": "",
       "fi_location": "Sonstige Hinweise – Haltbarkeit",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1169,8 +1169,8 @@
       "description_de": "Die FI enthält Lagerungshinweise nur für den Fertigpen (SensoReady-Pen), da in der Schweiz nur diese Darreichungsform zugelassen ist. Die SmPC enthält zusätzlich Lagerungshinweise für die Fertigspritze.",
       "smpc_quote": "Kesimpta 20 mg solution for injection in pre-filled syringe \n \nStore in a refrigerator (2°C - 8°C). Do not freeze.",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": "2-01",
       "comment": ""
     },
@@ -1184,10 +1184,10 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Sonstige Hinweise – Besondere Lagerungshinweise",
-      "correct": null,
+      "correct": false,
       "gold_relevance": null,
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-12, Nikolaus: not a real difference: in the EU this warning is in Annex III (labelling and package leaflet), not in Annex I."
     },
     {
       "id": "6.6-01",
@@ -1198,8 +1198,8 @@
       "description_de": "Die FI enthält nur eine Handhabungsanleitung für den SensoReady-Fertigpen. In der Schweiz ist laut FI nur der Fertigpen zugelassen (Packung: 1 Fertigpen). Die SmPC enthält zusätzlich eine eigene Handhabungsanleitung für die Fertigspritze.",
       "smpc_quote": "Instructions for handling of the pre-filled syringe",
       "fi_quote": "",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": "2-01",
       "comment": ""
     },
@@ -1213,8 +1213,8 @@
       "smpc_quote": "The pre-filled pen should not be used if the liquid contains visible particles or is cloudy.",
       "fi_quote": "",
       "fi_location": "Sonstige Hinweise – Hinweise für die Handhabung",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1228,8 +1228,8 @@
       "smpc_quote": "Kesimpta is available in unit packs containing 1 pre-filled syringe and in multipacks containing 3 (3 packs of 1) pre-filled syringes.",
       "fi_quote": "",
       "fi_location": "Packungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "high",
       "duplicate_of": "2-01",
       "comment": ""
     },
@@ -1243,8 +1243,8 @@
       "smpc_quote": "Kesimpta is available in unit packs containing 1 pre-filled pen and in multipacks containing 3 (3 packs of 1) pre-filled pens.",
       "fi_quote": "",
       "fi_location": "Packungen",
-      "correct": null,
-      "gold_relevance": null,
+      "correct": true,
+      "gold_relevance": "low",
       "duplicate_of": null,
       "comment": ""
     },
@@ -1258,10 +1258,10 @@
       "smpc_quote": "",
       "fi_quote": "",
       "fi_location": "Packungen",
-      "correct": null,
+      "correct": false,
       "gold_relevance": null,
       "duplicate_of": null,
-      "comment": ""
+      "comment": "2026-12-12, Nikolaus: not a real difference: the Swiss dispensing category is country-specific; the EU equivalent is in Annex II."
     }
   ],
   "missed": [

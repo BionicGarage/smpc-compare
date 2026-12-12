@@ -1,6 +1,6 @@
 """Create the HTML report from the newest results.
 
-Usage:  python -m smpc_compare.make_report [product] [de|fr|it|en]
+Usage:  python -m smpc_compare.make_report PRODUCT [de|fr|it|en]
 Needs SMPC_API_KEY in .env. Run `python -m smpc_compare.pilot` first.
 """
 
@@ -17,6 +17,7 @@ from smpc_compare.pilot import INTERIM, RESULTS, SECTION_MAP_FILE, SECTIONS, est
 from smpc_compare.report import render_header, render_page
 from smpc_compare.section_map import load_section_map
 from smpc_compare.versions import find_fi_status, find_fi_version
+from smpc_compare.products import known_products, read_product
 
 TEMPLATES = Path("templates")
 
@@ -43,12 +44,12 @@ def find_versions(product: str) -> dict:
     fi_text = (INTERIM / f"{product}_fi_de.txt").read_text(encoding="utf-8")
     sources = json.loads(Path("data/sources.json").read_text(encoding="utf-8"))
     fi_version = find_fi_version(fi_text) or f"Stand der Information {find_fi_status(fi_text)}"
-    return {"fi": fi_version, "smpc": f"EMA, {sources[product]['smpc_en']['last_updated']}"}
+    return {"fi": fi_version, "smpc": f"EMA, {sourcesPRODUCT['smpc_en']['last_updated']}"}
 
 
 def main() -> None:
     load_dotenv()
-    product = sys.argv[1] if len(sys.argv) > 1 else "alecensa"
+    product = read_product("make_report", known_products())
     language = sys.argv[2] if len(sys.argv) > 2 else "de"
     labels = json.loads((TEMPLATES / "labels.json").read_text(encoding="utf-8"))[language]
     css = (TEMPLATES / "report.css").read_text(encoding="utf-8")

@@ -1,9 +1,8 @@
 """Command line entry point: run stage 1 for one product.
 
-Usage:  python -m smpc_compare.cli [product]
+Usage:  python -m smpc_compare.cli PRODUCT
 """
 
-import sys
 from pathlib import Path
 
 from smpc_compare.extract import (
@@ -13,13 +12,14 @@ from smpc_compare.extract import (
     remove_page_numbers, 
     remove_fi_footer,
 )
+from smpc_compare.products import known_products, read_product
 
 RAW = Path("data/raw")
 INTERIM = Path("data/interim")
 
 
 def main() -> None:
-    product = sys.argv[1] if len(sys.argv) > 1 else "alecensa"
+    product = read_product("cli", known_products())
     smpc_pdf = RAW / f"{product}-epar-product-information_en.pdf"
     fi_pdf = RAW / f"{product}-swissmedic-professional-information_de.pdf"
 

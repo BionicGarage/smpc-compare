@@ -1,6 +1,6 @@
 """Tests for stage 4 with small hand-made examples."""
 
-from smpc_compare.evaluate import countable, precision, recall
+from smpc_compare.evaluate import countable, precision, recall, relevance_agreement
 
 
 def finding(correct, duplicate_of=None):
@@ -24,3 +24,12 @@ def test_recall_counts_missed_differences():
 
 def test_recall_is_perfect_if_nothing_was_missed():
     assert recall([finding(True), finding(False)], []) == 1.0
+
+
+def rated(correct, model, gold):
+    return {"correct": correct, "model_relevance": model, "gold_relevance": gold}
+
+
+def test_relevance_agreement_ignores_wrong_findings():
+    findings = [rated(True, "high", "high"), rated(True, "medium", "high"), rated(False, "low", None)]
+    assert relevance_agreement(findings) == 0.5

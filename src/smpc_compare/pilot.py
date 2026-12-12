@@ -1,8 +1,8 @@
 """Compare the SmPC sections of one product with their Swiss FI rubrics, one by one.
 
-Usage:  python -m smpc_compare.pilot [product] [sections]
+Usage:  python -m smpc_compare.pilot PRODUCT [sections]
 Example: python -m smpc_compare.pilot kesimpta 5.1 5.2
-Needs SMPC_API_KEY in .env. Run `python -m smpc_compare.cli [product]` first.
+Needs SMPC_API_KEY in .env. Run `python -m smpc_compare.cli PRODUCT` first.
 """
 
 import json
@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 
 from smpc_compare.compare import MODEL, compare_section
 from smpc_compare.section_map import load_section_map
+from smpc_compare.products import known_products, read_product
 
 INTERIM = Path("data/interim")
 RESULTS = Path("results")
@@ -82,7 +83,7 @@ def run_section(
 
 
 def main() -> None:
-    product = sys.argv[1] if len(sys.argv) > 1 else "alecensa"
+    product = read_product("pilot", known_products())
     load_dotenv()
     client = anthropic.Anthropic(api_key=os.getenv("SMPC_API_KEY"))
     smpc_text = (INTERIM / f"{product}_smpc_en.txt").read_text(encoding="utf-8")

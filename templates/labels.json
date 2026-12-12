@@ -6,7 +6,10 @@
     "quotes": "Zitate aus FI und SmPC",
     "found_in": "Fundstellen",
     "no_quote": "Keine Angabe",
-    "footer": "Quellen: EMA (SmPC), Swissmedic / AIPS, Refdata (Fachinformation). Kein Medizinprodukt, nicht für klinische Entscheidungen. Massgebend sind die offiziellen Texte."
+    "footer": "Quellen: EMA (SmPC), Swissmedic / AIPS, Refdata (Fachinformation). Kein Medizinprodukt, nicht für klinische Entscheidungen. Massgebend sind die offiziellen Texte.",
+    "fi_status": "Stand der Information",
+    "rubrics": {},
+    "months": {}
   },
   "fr": {
     "title": "Comparaison du SmPC et de l'information professionnelle",
@@ -15,7 +18,40 @@
     "quotes": "Citations de la FI et du SmPC",
     "found_in": "Passages",
     "no_quote": "Aucune mention",
-    "footer": "Sources : EMA (SmPC), Swissmedic / AIPS, Refdata (information professionnelle). N'est pas un dispositif médical, ne pas utiliser pour des décisions cliniques. Seuls les textes officiels font foi."
+    "footer": "Sources : EMA (SmPC), Swissmedic / AIPS, Refdata (information professionnelle). N'est pas un dispositif médical, ne pas utiliser pour des décisions cliniques. Seuls les textes officiels font foi.",
+    "fi_status": "Mise à jour de l'information",
+    "rubrics": {
+      "Zusammensetzung": "Composition",
+      "Darreichungsform und Wirkstoffmenge pro Einheit": "Forme pharmaceutique et quantité de principe actif par unité",
+      "Indikationen/Anwendungsmöglichkeiten": "Indications/Possibilités d'emploi",
+      "Dosierung/Anwendung": "Posologie/Mode d'emploi",
+      "Kontraindikationen": "Contre-indications",
+      "Warnhinweise und Vorsichtsmassnahmen": "Mises en garde et précautions",
+      "Interaktionen": "Interactions",
+      "Schwangerschaft, Stillzeit": "Grossesse, allaitement",
+      "Wirkung auf die Fahrtüchtigkeit und auf das Bedienen von Maschinen": "Effet sur l'aptitude à la conduite et l'utilisation de machines",
+      "Unerwünschte Wirkungen": "Effets indésirables",
+      "Überdosierung": "Surdosage",
+      "Eigenschaften/Wirkungen": "Propriétés/Effets",
+      "Pharmakokinetik": "Pharmacocinétique",
+      "Präklinische Daten": "Données précliniques",
+      "Sonstige Hinweise": "Remarques particulières",
+      "Packungen": "Présentation"
+    },
+    "months": {
+      "Januar": "janvier",
+      "Februar": "février",
+      "März": "mars",
+      "April": "avril",
+      "Mai": "mai",
+      "Juni": "juin",
+      "Juli": "juillet",
+      "August": "août",
+      "September": "septembre",
+      "Oktober": "octobre",
+      "November": "novembre",
+      "Dezember": "décembre"
+    }
   },
   "it": {
     "title": "Confronto tra SmPC e informazione professionale",
@@ -24,7 +60,40 @@
     "quotes": "Citazioni dalla FI e dall'SmPC",
     "found_in": "Passaggi",
     "no_quote": "Nessuna indicazione",
-    "footer": "Fonti: EMA (SmPC), Swissmedic / AIPS, Refdata (informazione professionale). Non è un dispositivo medico, da non utilizzare per decisioni cliniche. Fanno fede i testi ufficiali."
+    "footer": "Fonti: EMA (SmPC), Swissmedic / AIPS, Refdata (informazione professionale). Non è un dispositivo medico, da non utilizzare per decisioni cliniche. Fanno fede i testi ufficiali.",
+    "fi_status": "Stato dell'informazione",
+    "rubrics": {
+      "Zusammensetzung": "Composizione",
+      "Darreichungsform und Wirkstoffmenge pro Einheit": "Forma farmaceutica e quantità di principio attivo per unità",
+      "Indikationen/Anwendungsmöglichkeiten": "Indicazioni/possibilità d'impiego",
+      "Dosierung/Anwendung": "Posologia/impiego",
+      "Kontraindikationen": "Controindicazioni",
+      "Warnhinweise und Vorsichtsmassnahmen": "Avvertenze e misure precauzionali",
+      "Interaktionen": "Interazioni",
+      "Schwangerschaft, Stillzeit": "Gravidanza, allattamento",
+      "Wirkung auf die Fahrtüchtigkeit und auf das Bedienen von Maschinen": "Effetti sulla capacità di condurre veicoli e sull'impiego di macchine",
+      "Unerwünschte Wirkungen": "Effetti indesiderati",
+      "Überdosierung": "Posologia eccessiva",
+      "Eigenschaften/Wirkungen": "Proprietà/effetti",
+      "Pharmakokinetik": "Farmacocinetica",
+      "Präklinische Daten": "Dati preclinici",
+      "Sonstige Hinweise": "Altre indicazioni",
+      "Packungen": "Confezioni"
+    },
+    "months": {
+      "Januar": "gennaio",
+      "Februar": "febbraio",
+      "März": "marzo",
+      "April": "aprile",
+      "Mai": "maggio",
+      "Juni": "giugno",
+      "Juli": "luglio",
+      "August": "agosto",
+      "September": "settembre",
+      "Oktober": "ottobre",
+      "November": "novembre",
+      "Dezember": "dicembre"
+    }
   },
   "en": {
     "title": "SmPC and Swiss prescribing information compared",
@@ -33,6 +102,39 @@
     "quotes": "Quotes from the FI and the SmPC",
     "found_in": "Found in",
     "no_quote": "Not mentioned",
-    "footer": "Sources: EMA (SmPC), Swissmedic / AIPS, Refdata (prescribing information). Not a medical device, not for clinical decisions. Only the official texts are binding."
+    "footer": "Sources: EMA (SmPC), Swissmedic / AIPS, Refdata (prescribing information). Not a medical device, not for clinical decisions. Only the official texts are binding.",
+    "fi_status": "Information as of",
+    "rubrics": {
+      "Zusammensetzung": "Composition",
+      "Darreichungsform und Wirkstoffmenge pro Einheit": "Pharmaceutical form and quantity of active substance per unit",
+      "Indikationen/Anwendungsmöglichkeiten": "Indications/uses",
+      "Dosierung/Anwendung": "Dosage/administration",
+      "Kontraindikationen": "Contraindications",
+      "Warnhinweise und Vorsichtsmassnahmen": "Warnings and precautions",
+      "Interaktionen": "Interactions",
+      "Schwangerschaft, Stillzeit": "Pregnancy, lactation",
+      "Wirkung auf die Fahrtüchtigkeit und auf das Bedienen von Maschinen": "Effects on ability to drive and use machines",
+      "Unerwünschte Wirkungen": "Undesirable effects",
+      "Überdosierung": "Overdose",
+      "Eigenschaften/Wirkungen": "Properties/effects",
+      "Pharmakokinetik": "Pharmacokinetics",
+      "Präklinische Daten": "Preclinical data",
+      "Sonstige Hinweise": "Other information",
+      "Packungen": "Packs"
+    },
+    "months": {
+      "Januar": "January",
+      "Februar": "February",
+      "März": "March",
+      "April": "April",
+      "Mai": "May",
+      "Juni": "June",
+      "Juli": "July",
+      "August": "August",
+      "September": "September",
+      "Oktober": "October",
+      "November": "November",
+      "Dezember": "December"
+    }
   }
 }

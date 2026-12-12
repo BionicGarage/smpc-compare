@@ -37,7 +37,7 @@ def test_special_characters_are_escaped():
 
 def test_places_are_listed_once():
     findings = [{"rubric": "Dosierung"}, {"rubric": "Warnhinweise"}, {"rubric": "Dosierung"}]
-    assert find_places(findings) == "Dosierung · Warnhinweise"
+    assert find_places(findings, LABELS) == "Dosierung · Warnhinweise"
 
 
 LOW = {**GROUP, "relevance": "low", "topic": "Storage", "summary": "Below <30 °C."}
@@ -72,3 +72,10 @@ def test_levels_are_not_spelled_out():
     assert ">High<" not in page
     assert ">HIGH<" not in page
     assert ">Low<" not in page
+
+
+def test_rubrics_are_translated_and_quotes_can_be_left_out():
+    labels = {**LABELS, "rubrics": {"Dosierung/Anwendung": "Dosage/administration"}}
+    html = render_section("Dosierung/Anwendung", [GROUP], labels, with_quotes=False)
+    assert "<h2>Dosage/administration</h2>" in html
+    assert "<details>" not in html

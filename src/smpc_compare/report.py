@@ -21,22 +21,30 @@ def render_quotes(finding: dict, labels: dict) -> str:
     return f'<div class="q">{cells}</div>'
 
 
-def find_places(findings: list) -> str:
+def rubric_name(rubric: str, labels: dict) -> str:
+    """Return the FI rubric in the report language; German if there is no translation."""
+    return labels.get("rubrics", {}).get(rubric, rubric)
+
+
+def find_places(findings: list, labels: dict) -> str:
     """Return the FI rubrics of the findings, each only once."""
-    rubrics = [finding["rubric"] for finding in findings]
+    rubrics = [rubric_name(finding["rubric"], labels) for finding in findings]
     # The keys of a dictionary are unique and keep their order.
     return " · ".join(dict.fromkeys(rubrics))
 
 
-def render_card(group: dict, labels: dict) -> str:
+def render_card(group: dict, labels: dict, with_quotes: bool = True) -> str:
     """Return one group of high or medium relevance as a highlighted box."""
     level = group["relevance"]
-    quotes = "".join(render_quotes(finding, labels) for finding in group["findings"])
+    quotes = ""
+    if with_quotes:
+        cells = "".join(render_quotes(finding, labels) for finding in group["findings"])
+        quotes = f"<details><summary>{labels['quotes']}</summary>{cells}</details>"
     return f"""<article class="{level}">
 <h3>{escape(group["topic"])}</h3>
 <p>{escape(group["summary"])}</p>
-<p class="loc">{labels["found_in"]}: {escape(find_places(group["findings"]))}</p>
-<details><summary>{labels["quotes"]}</summary>{quotes}</details>
+<p class="loc">{labels["found_in"]}: {escape(find_places(group["findings"], labels))}</p>
+{quotes}
 </article>"""
 
 
@@ -50,13 +58,13 @@ def render_low_list(groups: list) -> str:
     return f"<ul>{items}</ul>"
 
 
-def render_section(rubric: str, groups: list, labels: dict) -> str:
+def render_section(rubric: str, groups: list, labels: dict, with_quotes: bool = True) -> str:
     """Return one FI rubric: high first, then medium, then the plain low list."""
-    html = f"<section><h2>{escape(rubric)}</h2>"
+    html = f"<section><h2>{escape(rubric_name(rubric, labels))}</h2>"
     for level in ["high", "medium"]:
         for group in groups:
             if group["relevance"] == level:
-                html += render_card(group, labels)
+                html += render_card(group, labels, with_quotes)
     low_groups = [group for group in groups if group["relevance"] == "low"]
     if low_groups:
         html += f'<div class="low">{render_low_list(low_groups)}</div>'
@@ -78,13 +86,15 @@ def render_header(product: str, versions: dict, groups: list, labels: dict) -> s
 <div class="top"><h2>{labels["key_points"]}</h2><ol>{key_points}</ol></div>"""
 
 
-def render_page(header: str, groups: list, css: str, labels: dict, language: str) -> str:
+def render_page(
+    header: str, groups: list, css: str, labels: dict, language: str, with_quotes: bool = True
+) -> str:
     """Return the complete HTML page, with the FI rubrics in the order of the groups."""
     sections = ""
     rubrics = [group["findings"][0]["rubric"] for group in groups]
     for rubric in dict.fromkeys(rubrics):
         members = [group for group in groups if group["findings"][0]["rubric"] == rubric]
-        sections += render_section(rubric, members, labels)
+        sections += render_section(rubric, members, labels, with_quotes)
     return f"""<!DOCTYPE html><html lang="{language}"><head><meta charset="utf-8">
 <title>{labels["title"]}</title><style>{css}</style></head>
 <body><main>{header}{sections}<footer>{labels["footer"]}</footer></main></body></html>"""

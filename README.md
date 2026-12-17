@@ -161,7 +161,9 @@ Run the tests with `pytest`.
 - SmPC texts: European Medicines Agency (EMA), EPAR product information.
 - Fachinformation texts: Swissmedic / AIPS (Refdata).
 - The source PDFs are not part of this repository. The gold standards contain
-  short quotes with their source.
+  short quotes from the SmPC (source: EMA). Quotes from the Swiss
+  Fachinformation are left out, here and on the website, because Refdata's terms
+  require consent to republish them.
 - Only public documents are used.
 
 ## About

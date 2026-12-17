@@ -168,3 +168,8 @@ Run the tests with `pytest`.
 
 Built by Dr. Nikolaus Schaefer as a learning project in Python and applied AI, with Claude as
 coding partner.
+
+## License
+
+Code: [MIT](LICENSE). The label texts belong to their publishers (EMA, Swissmedic / Refdata
+and the marketing authorisation holders) and are not covered by this license.

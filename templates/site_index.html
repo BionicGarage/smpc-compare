@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>smpc-compare: EU label vs. Swiss label</title>
+<style>{css}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 24px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #d9dee5}
+th{background:#f4f6f8}td b{color:#b3261e}td:first-child{white-space:nowrap}
+.lead{font-size:19px;color:#3a4553}.gif{width:100%;border:1px solid #d9dee5;border-radius:6px}
+.mermaid{background:#fff;text-align:center}.links a{margin-right:18px;font-weight:600}
+</style></head>
+<body><main>
+<h1>smpc-compare</h1>
+<p class="lead">Finds the differences between the EU label (EMA SmPC, English) and the Swiss
+label (Swissmedic Fachinformation, German) that matter when global product training or
+promotional materials are adapted for Switzerland, and rates how much each one matters.</p>
+
+<h2>Results against an expert gold standard</h2>
+<table><tr><th>Product</th><th>Role</th><th>Precision</th><th>Recall</th><th>Relevance agreement</th></tr>
+{scores}</table>
+<p><b>Precision:</b> share of reported differences that are real. <b>Recall:</b> share of known
+real differences that were found. <b>Relevance agreement:</b> share of real differences where the
+tool's rating (high, medium, low) matches the expert's. Every finding was checked against both
+labels and rated by a pharmaceutical expert. Alecensa shows the first run, before the rules were
+tuned on it.</p>
+<p><b>How the gold standard was made:</b> the expert reviewed the tool's findings instead of
+reading both labels independently first. Differences noticed during that review but not reported
+by the tool count as missed. The expert saw the tool's rating before giving their own, and Claude
+pre-filled the duplicates for the expert to confirm. Recall and relevance agreement are therefore
+upper bounds.</p>
+
+<h2>Demo</h2>
+<img class="gif" src="demo.gif" alt="Running the comparison and reading the report">
+<p class="links">Reports: <a href="kesimpta.html">Kesimpta</a><a href="alecensa.html">Alecensa</a></p>
+
+<h2>The problem</h2>
+<p>Materials are built once on the EU label. Before they can be used in Switzerland, an expert
+compares them with the Swiss label: two languages, two structures, different update cycles.
+It takes hours per product, and the important differences hide among dozens of harmless ones.</p>
+
+<h2>How it works</h2>
+<pre class="mermaid">{diagram}</pre>
+<p>Claude compares each SmPC section with its Swiss rubric and must answer in a strict JSON
+schema, with a quote from each label that the code checks against the source text. A second
+step merges findings about the same clinical topic. The relevance rules and the section mapping
+are plain files that a domain expert can edit.</p>
+
+<h2>Where tool and expert disagree</h2>
+<p>The most useful part of the evaluation: every finding where the expert's rating differs from
+the tool's, with the expert's reason. These reasons become the rules for the next version.</p>
+{disagreements}
+
+<h2>Limits</h2>
+<ul>
+<li><b>Small sample:</b> two products, one expert annotator.</li>
+<li><b>Recall is too optimistic:</b> only differences the expert noticed while reviewing the
+tool's findings count as missed, and the ratings were given after seeing the tool's ratings. The
+98.4 % is an upper bound. Next step: for a third public product, the expert reads sections 4.3 and
+4.4 in full before looking at the tool's result.</li>
+<li><b>Run-to-run variation is not yet measured.</b> Next step: run Kesimpta three more times and
+report the range of the three scores.</li>
+<li><b>Not for clinical decisions:</b> the tool supports a human reviewer. Only the official,
+current label texts are binding.</li>
+</ul>
+
+<footer>Sources: EMA (SmPC), Swissmedic / AIPS, Refdata (Fachinformation). This site shows
+summaries written by the tool and the expert's ratings; it contains no quotes from the labels.
+Built by Dr. Nikolaus Schaefer as a learning project in Python and applied AI, with Claude as
+coding partner.</footer>
+</main>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true });
+</script>
+</body></html>

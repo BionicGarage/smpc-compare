@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>smpc-compare: EU label vs. Swiss label</title>
+<style>/* Layout of the report. High findings stand out, low findings are plain text. */
+*{box-sizing:border-box}body{margin:0;background:#eef0f3;color:#1d2733;font:16px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:32px auto;background:#fff;padding:48px 56px;border-radius:6px}
+h1{font-size:30px;line-height:1.2;margin:0 0 4px}.sub{color:#5a6675;margin:0 0 24px}
+.legend{font-weight:600;margin:0 0 6px}
+.counts{display:flex;gap:12px;margin:0 0 28px}.counts div{flex:1;border:1px solid #d9dee5;border-radius:6px;padding:10px 14px}.counts b{display:block;font-size:26px;line-height:1.2}
+.counts .h{background:#b3261e;border-color:#b3261e;color:#fff}.counts .m{background:#fff6e0;border-color:#e0a100}
+.top{border:2px solid #b3261e;border-radius:6px;padding:16px 22px}.top h2{border:0;margin:0 0 8px;padding:0;font-size:18px;color:#b3261e}.top ol{margin:0;padding-left:22px}.top a{color:#1d2733;font-weight:600}.top span{color:#5a6675;font-size:14px}
+h2{font-size:21px;margin:44px 0 16px;padding-bottom:6px;border-bottom:2px solid #1d2733}h2 small{font-size:14px;font-weight:400;color:#5a6675;margin-left:6px}
+article{margin:0 0 16px;padding:14px 20px;border-radius:4px;break-inside:avoid}h3{margin:6px 0 6px;font-size:17px}article p{margin:0 0 8px}
+.high{background:#fdeeed;border-left:8px solid #b3261e}.high h3{font-size:20px;font-weight:700}
+.medium{border:1px solid #e3d3a5;border-left:4px solid #e0a100}.medium h3{font-weight:600}
+.loc{font-size:14px;color:#4a5563}summary{cursor:pointer;font-size:14px;color:#2b5797}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px;margin-top:10px;padding-top:10px;border-top:1px solid #d9dee5}.q b{display:block}
+.none{color:#5a6675}.low ul{margin:18px 0 0;padding-left:20px}.low li{margin-bottom:4px}
+footer{margin-top:44px;font-size:13px;color:#5a6675;border-top:1px solid #d9dee5;padding-top:12px}
+@media(max-width:640px){main{margin:0;padding:24px 18px}.q{grid-template-columns:1fr}}
+@media print{body{background:#fff}main{margin:0;padding:0;max-width:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 24px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #d9dee5}
+th{background:#f4f6f8}td b{color:#b3261e}td:first-child{white-space:nowrap}
+.lead{font-size:19px;color:#3a4553}.gif{width:100%;border:1px solid #d9dee5;border-radius:6px}
+.mermaid{background:#fff;text-align:center}.links a{margin-right:18px;font-weight:600}
+</style></head>
+<body><main>
+<h1>smpc-compare</h1>
+<p class="lead">Finds the differences between the EU label (EMA SmPC, English) and the Swiss
+label (Swissmedic Fachinformation, German) that matter when global product training or
+promotional materials are adapted for Switzerland, and rates how much each one matters.</p>
+
+<h2>Results against an expert gold standard</h2>
+<table><tr><th>Product</th><th>Role</th><th>Precision</th><th>Recall</th><th>Relevance agreement</th></tr>
+<tr><td><a href="kesimpta.html">Kesimpta</a></td><td>Held out: rules were not tuned on it</td><td>96.9% (62/64)</td><td>98.4% (62/63)</td><td>85.5% (53/62)</td></tr><tr><td><a href="alecensa.html">Alecensa</a></td><td>Development product, sections 4.1 to 4.9 only</td><td>92.1% (35/38)</td><td>100.0% (35/35)</td><td>77.1% (27/35)</td></tr></table>
+<p><b>Precision:</b> share of reported differences that are real. <b>Recall:</b> share of known
+real differences that were found. <b>Relevance agreement:</b> share of real differences where the
+tool's rating (high, medium, low) matches the expert's. Every finding was checked against both
+labels and rated by a pharmaceutical expert. Alecensa shows the first run, before the rules were
+tuned on it.</p>
+<p><b>How the gold standard was made:</b> the expert reviewed the tool's findings instead of
+reading both labels independently first. Differences noticed during that review but not reported
+by the tool count as missed. The expert saw the tool's rating before giving their own, and Claude
+pre-filled the duplicates for the expert to confirm. Recall and relevance agreement are therefore
+upper bounds.</p>
+
+<h2>Demo</h2>
+<img class="gif" src="demo.gif" alt="Running the comparison and reading the report">
+<p class="links">Reports: <a href="kesimpta.html">Kesimpta</a><a href="alecensa.html">Alecensa</a></p>
+
+<h2>The problem</h2>
+<p>Materials are built once on the EU label. Before they can be used in Switzerland, an expert
+compares them with the Swiss label: two languages, two structures, different update cycles.
+It takes hours per product, and the important differences hide among dozens of harmless ones.</p>
+
+<h2>How it works</h2>
+<pre class="mermaid">flowchart LR
+    A[SmPC PDF&lt;br&gt;EMA, English] --&gt; C[extract.py&lt;br&gt;text, page footers removed]
+    B[FI PDF&lt;br&gt;Swissmedic, German] --&gt; C
+    C --&gt; D[section_map.json&lt;br&gt;SmPC section ↔ FI rubric]
+    D --&gt; E[compare.py&lt;br&gt;Claude, one call per section&lt;br&gt;strict JSON schema]
+    E --&gt; F{Quotes found&lt;br&gt;in source text?}
+    F --&gt; G[merge.py&lt;br&gt;Claude groups findings&lt;br&gt;by clinical topic]
+    G --&gt; H[report.py&lt;br&gt;HTML report&lt;br&gt;de / fr / it / en]
+    E --&gt; I[evaluate.py&lt;br&gt;precision, recall,&lt;br&gt;relevance agreement]
+    J[Gold standard&lt;br&gt;expert ratings] --&gt; I
+</pre>
+<p>Claude compares each SmPC section with its Swiss rubric and must answer in a strict JSON
+schema, with a quote from each label that the code checks against the source text. A second
+step merges findings about the same clinical topic. The relevance rules and the section mapping
+are plain files that a domain expert can edit.</p>
+
+<h2>Where tool and expert disagree</h2>
+<p>The most useful part of the evaluation: every finding where the expert's rating differs from
+the tool's, with the expert's reason. These reasons become the rules for the next version.</p>
+<h3>Kesimpta</h3><table><tr><th>ID</th><th>Topic (German, as found)</th><th>Tool</th><th>Expert</th><th>Expert's reason</th></tr><tr><td>2-01</td><td>Darreichungsform Fertigspritze</td><td>medium</td><td><b>high</b></td><td>directly affects the recommendations for use.</td></tr><tr><td>3-02</td><td>Aussehen der Lösung (Farbe)</td><td>low</td><td><b>medium</b></td><td>information is left out that would have to be changed in materials based on the EMA SmPC.</td></tr><tr><td>4.4-07</td><td>Schwerwiegende und tödliche Infektionen</td><td>high</td><td><b>medium</b></td><td>additional data, but no different recommendations for use.</td></tr><tr><td>4.4-14</td><td>HBV-Reaktivierung unter Therapie</td><td>high</td><td><b>medium</b></td><td>different wording. Combined, the SmPC statements on delaying administration during active infection and on managing HBV reactivation according to local standards can also be read as pausing Kesimpta in case of reactivation.</td></tr><tr><td>4.8-01</td><td>Kopfschmerzen</td><td>medium</td><td><b>high</b></td><td>frequency differences of adverse reactions are high when they fall into a different frequency category, or when one label lists the reaction and the other does not mention it.</td></tr><tr><td>4.8-02</td><td>Verminderte IgM-Spiegel – Häufigkeit</td><td>medium</td><td><b>high</b></td><td>different frequency category (very common vs common).</td></tr><tr><td>4.8-03</td><td>Erhöhte Leberenzyme</td><td>medium</td><td><b>high</b></td><td>listed in one label, not mentioned in the other.</td></tr><tr><td>4.8-04</td><td>Übelkeit und Erbrechen</td><td>medium</td><td><b>high</b></td><td>different frequency category / listed in only one label.</td></tr><tr><td>5.2-04</td><td>Geschlecht – Zusammensetzung der Analysepopulation</td><td>medium</td><td><b>low</b></td><td>real difference, low. The numbers are very likely swapped in the FI: the EMA product information of Arzerra has the same sentence with 48% male and 52% female.</td></tr><tr><td>6.4-02</td><td>Aufbewahrung ausser Reichweite von Kindern</td><td>low</td><td><b>not a real difference</b></td><td>not a real difference: in the EU this warning is in Annex III (labelling and package leaflet), not in Annex I.</td></tr><tr><td>6.5-03</td><td>Abgabekategorie</td><td>low</td><td><b>not a real difference</b></td><td>not a real difference: the Swiss dispensing category is country-specific; the EU equivalent is in Annex II.</td></tr><tr><td>5.1</td><td>Treatment duration: mean or median</td><td>missed</td><td><b>low</b></td><td>The FI calls the 85 weeks the &#x27;mittlere&#x27; treatment duration, the SmPC the median. The FDA label also says median. 2026-12-10, Nikolaus: low.</td></tr></table><h3>Alecensa</h3><table><tr><th>ID</th><th>Topic (German, as found)</th><th>Tool</th><th>Expert</th><th>Expert's reason</th></tr><tr><td>4.2-04</td><td>Einleitung durch erfahrenen Arzt</td><td>medium</td><td><b>low</b></td><td>Difference may not be relevant for training purposes, because treatment with systemic anticancer medicinal products is usually initiated and maintained by a physician experienced in the use of anticancer medicinal products, i.e. oncologists.</td></tr><tr><td>4.2-05</td><td>ALK-Testung vor Therapiebeginn</td><td>medium</td><td><b>low</b></td><td>Wording may be confusing at first glance, but the description of the adjuvant study design makes clear that the requirement applies to adjuvant patients as well. I would argue that the focus on testing before first-line treatment is misleading, because the requirement applies to all patients. However, the authority may have assumed that use in second or later lines would only be considered in patients whose ALK-status was already established before the first-line treatment.</td></tr><tr><td>4.2-06</td><td>Ausgelassene Dosis – keine Doppeldosis</td><td>medium</td><td><b>low</b></td><td>Although it is not explicitly mentioned in the Swiss FI that two doses should not be taken at the same time, it is clear from the wording that a missed dose should only be taken in case the next scheduled dose is at least 6 hours away. That part is very similar to the SmPC and means essentially that taking two doses at the same time should be avoided.</td></tr><tr><td>4.2-07</td><td>Ältere Patienten</td><td>medium</td><td><b>low</b></td><td>No practical effect on training material, although the added information that limited data is available for patients between 65-80 and no data is available for patients over 80 may be useful in very limited cases.</td></tr><tr><td>4.2-08</td><td>Extremes Körpergewicht (&gt;130 kg)</td><td>medium</td><td><b>low</b></td><td>Additional information in SmPC irrelevant for dose recommendation (no adjustment needed based on body weight) and training material.</td></tr><tr><td>4.2-09</td><td>Einnahme mit Nahrung</td><td>medium</td><td><b>low</b></td><td>Difference is real, but &#x27;sollten&#x27; in Swiss FI pretty much means &#x27;must&#x27; - it&#x27;s already a very stringent recommendation and is usually followed by users. I don&#x27;t expect practical implication on training assets.</td></tr><tr><td>4.4-04</td><td>Hämolytische Anämie – Aussetzen der Behandlung</td><td>high</td><td><b>low</b></td><td>Nikolaus changed this from high to low. The stricter wording alone (muss versus should) does not change the action; the option of permanent discontinuation is finding 4.4-03.</td></tr><tr><td>4.4-06</td><td>Empfängnisverhütung bei männlichen Patienten</td><td>high</td><td><b>low</b></td><td>While the different wording is real, it&#x27;s practical implications are the same: Couples, where the male partner is the patient, also must use highly effective contraceptive measures (not only in case the female is the patient).</td></tr><tr><td>4.5-08</td><td>Keine Hemmung weiterer CYP-Isoenzyme</td><td>low</td><td><b>not a real difference</b></td><td>Because content is identical and only relative location in the respective label is different, this difference doesn&#x27;t need to be highlighted, has no impact on therapy management, and no influence on training assets. 2026-12-09: Nikolaus decided that the same content in a different place is not a difference.</td></tr><tr><td>4.5-09</td><td>Alectinib/M4 keine Substrate von P-gp, BCRP, OATP</td><td>low</td><td><b>not a real difference</b></td><td>Nikolaus decided that the same content in a different place is not a difference.</td></tr><tr><td>4.8-09</td><td>Unerwünschte Wirkungen nach Markteinführung</td><td>low</td><td><b>medium</b></td><td>Nikolaus changed this from low to medium (additional data without changed recommendations).</td></tr></table>
+
+<h2>Limits</h2>
+<ul>
+<li><b>Small sample:</b> two products, one expert annotator.</li>
+<li><b>Recall is too optimistic:</b> only differences the expert noticed while reviewing the
+tool's findings count as missed, and the ratings were given after seeing the tool's ratings. The
+98.4 % is an upper bound. Next step: for a third public product, the expert reads sections 4.3 and
+4.4 in full before looking at the tool's result.</li>
+<li><b>Run-to-run variation is not yet measured.</b> Next step: run Kesimpta three more times and
+report the range of the three scores.</li>
+<li><b>Not for clinical decisions:</b> the tool supports a human reviewer. Only the official,
+current label texts are binding.</li>
+</ul>
+
+<footer>Sources: EMA (SmPC), Swissmedic / AIPS, Refdata (Fachinformation). This site shows
+summaries written by the tool and the expert's ratings; it contains no quotes from the labels.
+Built by Dr. Nikolaus Schaefer as a learning project in Python and applied AI, with Claude as
+coding partner.</footer>
+</main>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true });
+</script>
+</body></html>
